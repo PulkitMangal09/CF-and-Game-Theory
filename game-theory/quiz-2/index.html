@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Theory Quiz 2 Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column (~860px) + a fixed family index on wide screens.
+   Each of the 6 topics owns a hue (--f1..--f8); everything inside a family
+   (formula boxes, sub-section codes, map rows) is tinted from it through --h. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#141a22; --muted:#5a6472; --line:#dde2e8; --chip:#eef1f4;
+  --accent:#2b59c3; --ok:#157a3f; --bad:#b42318; --tip:#9a5b00;
+  --f1:#0f766e; --f2:#1d4ed8; --f3:#6d28d9; --f4:#b45309; --f5:#be123c; --f6:#4d7c0f; --f7:#a21caf; --f8:#0369a1;
+  --h:var(--accent);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1217; --surface:#161b22; --ink:#e6e9ee; --muted:#9aa4b2; --line:#29313b; --chip:#1f262f;
+    --accent:#8fb0ff; --ok:#4ade80; --bad:#f87171; --tip:#fbbf24;
+    --f1:#5eead4; --f2:#93c5fd; --f3:#c4b5fd; --f4:#fcd34d; --f5:#fda4af; --f6:#bef264; --f7:#f0abfc; --f8:#7dd3fc;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --surface:#161b22; --ink:#e6e9ee; --muted:#9aa4b2; --line:#29313b; --chip:#1f262f;
+  --accent:#8fb0ff; --ok:#4ade80; --bad:#f87171; --tip:#fbbf24;
+  --f1:#5eead4; --f2:#93c5fd; --f3:#c4b5fd; --f4:#fcd34d; --f5:#fda4af; --f6:#bef264; --f7:#f0abfc; --f8:#7dd3fc;
+  color-scheme:dark;
+}
+.fam1{--h:var(--f1)} .fam2{--h:var(--f2)} .fam3{--h:var(--f3)} .fam4{--h:var(--f4)}
+.fam5{--h:var(--f5)} .fam6{--h:var(--f6)} .fam7{--h:var(--f7)} .fam8{--h:var(--f8)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding-block:28px 96px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+b,strong{font-weight:700}
+
+/* ---------- header ---------- */
+header.top{display:grid;gap:10px;padding-bottom:20px}
+.home{justify-self:start;font:600 .82rem/1 var(--body);color:var(--muted);text-decoration:none;padding:6px 0}
+.home:hover{color:var(--accent)}
+.kicker{margin:0;font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+header.top h1{margin:0;font:700 clamp(1.9rem,4.5vw,2.7rem)/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0;max-width:62ch;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;gap:2px}
+.facts dt{font:600 .7rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font:600 1rem/1.3 var(--body);font-variant-numeric:tabular-nums}
+
+/* ---------- toolbar ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;margin:0 -8px;padding:10px 8px;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:600 .85rem/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--muted)}
+#practiceBtn{display:inline-flex;align-items:center;gap:8px}
+#practiceBtn::before{content:"";width:26px;height:15px;border-radius:999px;background:var(--line);
+  box-shadow:inset 0 0 0 2px var(--line);transition:background .15s}
+#practiceBtn.on{border-color:var(--accent);color:var(--accent)}
+#practiceBtn.on::before{background:var(--accent);box-shadow:inset -11px 0 0 2px var(--accent),inset 0 0 0 2px var(--accent),inset -11px 0 0 4px var(--surface)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 11px;color:var(--muted)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.score{font:600 .8rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.score b{color:var(--ok)}
+.bar .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+#themeBtn{padding:8px 10px}
+.hint{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+
+/* ---------- side index (wide screens) ---------- */
+nav.side{display:none}
+@media (min-width:1280px){
+  nav.side{display:block;position:fixed;top:24px;left:max(16px, calc(50% - 440px - 252px));width:224px;
+    max-height:calc(100vh - 48px);overflow:auto;font-size:.86rem;line-height:1.35}
+  nav.side .lbl2{font:600 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  nav.side a{display:block;padding:5px 10px;border-radius:8px;color:var(--muted);text-decoration:none;border-left:3px solid transparent}
+  nav.side a:hover{color:var(--ink);background:var(--chip)}
+  nav.side a.fam{color:var(--ink);font-weight:700;border-left-color:var(--h)}
+  nav.side a.sub{padding-left:22px;font-size:.82rem}
+  nav.side a.active{background:color-mix(in srgb, var(--h) 12%, transparent);color:var(--ink)}
+  nav.side .famgroup{margin-top:6px}
+}
+
+/* ---------- headings ---------- */
+h2,h3{text-wrap:balance;scroll-margin-top:80px}
+h2{margin:0;font:700 clamp(1.5rem,3.2vw,1.9rem)/1.15 var(--display);letter-spacing:-.015em}
+h2 .num{display:block;margin-bottom:8px;font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--h)}
+h2 .num::before{content:"Family "}
+section.fam{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+section.fam > h2{margin-bottom:14px}
+h2#map{margin-top:56px;margin-bottom:6px}
+h3{margin:44px 0 10px;font:700 1.22rem/1.25 var(--display);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3 .num{flex:none;font:700 .78rem/1 var(--mono);padding:5px 8px;border-radius:6px;
+  background:color-mix(in srgb, var(--h) 14%, var(--surface));color:var(--h)}
+h4{margin:28px 0 8px;font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- prose blocks ---------- */
+p{margin:8px 0}
+.big{margin:0 0 14px;max-width:68ch}
+.big p{margin:6px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;overflow-x:auto}
+.lbl{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.formula{background:color-mix(in srgb, var(--h) 7%, var(--surface));border:1px solid color-mix(in srgb, var(--h) 24%, var(--line));
+  border-radius:12px;padding:4px 16px;margin:10px 0;overflow-x:auto}
+.card > .lbl + .formula{font-size:1.18em;margin-top:8px}
+.formula .katex-display{margin:.7em 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.06em}
+.qs{color:var(--muted);font-size:.9rem}
+.note,.trap{padding:10px 14px;border-radius:10px;margin:12px 0;font-size:.95rem}
+.note{background:color-mix(in srgb, var(--h) 8%, var(--surface));border:1px solid color-mix(in srgb, var(--h) 20%, var(--line))}
+.trap{background:color-mix(in srgb, var(--tip) 9%, var(--surface));border:1px solid color-mix(in srgb, var(--tip) 28%, var(--line))}
+.trap b:first-child{color:var(--tip)}
+.recipe{margin:8px 0;padding-left:20px;display:grid;gap:6px}
+.recipe li::marker{color:var(--h)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.sym td:first-child{white-space:nowrap;width:1%;color:var(--h);font-weight:700}
+.map td{vertical-align:middle}
+.map td.f{white-space:nowrap}
+.map td:last-child{font:500 .82rem/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.map tr.fam td{background:color-mix(in srgb, var(--h) 10%, var(--surface));font-weight:700;font-size:.92rem;color:var(--ink);
+  border-top:2px solid var(--h);font-family:var(--body)}
+.map tr.fam a{color:var(--h)}
+
+/* ---------- contents ---------- */
+.toc{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.toc>li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;min-width:0}
+.toc>li>a{display:block;font:700 1rem/1.3 var(--display);color:var(--ink);text-decoration:none;margin-bottom:4px}
+.toc>li>a:hover{color:var(--h)}
+.toc>li.fam1,.toc>li.fam2,.toc>li.fam3,.toc>li.fam4,.toc>li.fam5,.toc>li.fam6,.toc>li.fam7,.toc>li.fam8{border-top:3px solid var(--h)}
+.toc ul{list-style:none;padding:0;margin:0;color:var(--muted)}
+.toc ul a{color:var(--muted);text-decoration:none}
+.toc ul a:hover{color:var(--h);text-decoration:underline}
+
+/* ---------- question cards ---------- */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin:14px 0;overflow-x:auto}
+.qhead{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qn{font:700 .9rem/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.paper{font:600 .72rem/1 var(--mono);padding:4px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.tag{font:500 .72rem/1 var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.q > p{max-width:72ch}
+.q table.data{width:auto;margin:8px 0}
+.q table.data td,.q table.data th{border:1px solid var(--line);padding:5px 12px}
+
+ol.opts{list-style:none;counter-reset:opt;margin:12px 0 4px;padding:0;display:grid;gap:6px}
+ol.opts li{counter-increment:opt;display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);line-height:1.45;transition:border-color .15s,background .15s}
+ol.opts li::before{content:counter(opt, upper-alpha);flex:none;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font:700 .78rem/1 var(--mono);background:var(--chip);color:var(--muted)}
+ol.opts li.ok{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));background:color-mix(in srgb, var(--ok) 9%, var(--surface));font-weight:700}
+ol.opts li.ok::before{background:var(--ok);color:var(--surface)}
+ol.opts li.ok::after{content:"Correct";margin-left:auto;flex:none;font:700 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+
+.sol{margin-top:12px;padding:12px 16px;border-radius:12px;font-size:.97rem;overflow-x:auto;
+  background:color-mix(in srgb, var(--ok) 5%, var(--surface));border:1px solid color-mix(in srgb, var(--ok) 22%, var(--line))}
+.sol > .lbl{color:var(--ok);margin-bottom:2px}
+.sol ol{margin:6px 0;padding-left:0;list-style:none;counter-reset:st;display:grid;gap:4px}
+.sol ol li{counter-increment:st;position:relative;padding-left:26px}
+.sol ol li::before{content:counter(st);position:absolute;left:0;top:.45em;font:700 .74rem/1 var(--mono);color:var(--ok);width:16px;text-align:right}
+.sol .why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:.92rem}
+.sol .why::before{content:"Tip";margin-right:8px;font:700 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tip)}
+
+.reveal{display:none;margin-top:12px;border-radius:8px}
+body.practice ol.opts li{cursor:pointer}
+body.practice ol.opts li:hover{border-color:var(--muted)}
+body.practice ol.opts li.ok{border-color:var(--line);background:var(--surface);font-weight:inherit}
+body.practice ol.opts li.ok::before{background:var(--chip);color:var(--muted)}
+body.practice ol.opts li.ok::after{content:none}
+body.practice ol.opts li.picked-bad{border-color:color-mix(in srgb, var(--bad) 55%, var(--line));background:color-mix(in srgb, var(--bad) 8%, var(--surface))}
+body.practice ol.opts li.picked-bad::before{background:var(--bad);color:var(--surface)}
+body.practice ol.opts li.picked-bad::after{content:"Not this";margin-left:auto;flex:none;font:700 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+body.practice .sol{display:none}
+body.practice .reveal{display:inline-block}
+body.practice .q.shown ol.opts li.ok{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));background:color-mix(in srgb, var(--ok) 9%, var(--surface));font-weight:700}
+body.practice .q.shown ol.opts li.ok::before{background:var(--ok);color:var(--surface)}
+body.practice .q.shown ol.opts li.ok::after{content:"Correct"}
+body.practice .q.shown .sol{display:block}
+.q.hide{display:none}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .q{padding:14px 14px 16px}
+  .tag{margin-left:0}
+  .bar .end{margin-left:0}
+  .map th{display:none}
+  .map tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}
+  .map td{display:block;border:0;padding:2px 6px}
+  .map tr.fam td{border-top:2px solid var(--h);padding:8px}
+  .map td.f{white-space:normal}
+  .map tr:not(.fam) td:last-child::before{content:"Questions: "}
+}
+
+/* ---------- shared data for a group of questions ---------- */
+.passage{margin:22px 0 6px;padding:14px 18px;border-radius:14px;overflow-x:auto;
+  background:color-mix(in srgb, var(--h) 6%, var(--surface));border:1px dashed color-mix(in srgb, var(--h) 40%, var(--line))}
+.passage > .lbl{color:var(--h)}
+.passage p{margin:6px 0;max-width:72ch}
+.passage ul{margin:6px 0;padding-left:20px}
+.passage.hide{display:none}
+
+/* ---------- key words ---------- */
+.gloss td:first-child{font-weight:700;white-space:nowrap;width:1%}
+.gloss tr.grp td{background:var(--chip);font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:normal}
+@media (max-width:600px){ .gloss td:first-child{white-space:normal;width:auto} }
+
+/* ---------- additions for the Game Theory pages ---------- */
+h2 .num::before{content:"Topic "}
+.facts{border-top:0;padding-top:4px}
+table.pm{width:auto;border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums;font-size:.95rem}
+table.pm th,table.pm td{border:1px solid var(--line);padding:6px 14px;text-align:center;vertical-align:middle}
+table.pm th{font:600 .82rem/1.25 var(--body);letter-spacing:0;text-transform:none;color:var(--muted);background:var(--chip)}
+table.pm td.hl{background:color-mix(in srgb, var(--ok) 12%, var(--surface));font-weight:700}
+table.pm th.corner{background:transparent;border-color:transparent transparent var(--line) transparent}
+.mats{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start;margin:8px 0}
+.mats figure{margin:0}
+.mats figcaption{font-size:.85rem;color:var(--muted);margin-bottom:2px}
+table.rounds{font-size:.92rem;margin:8px 0}
+table.rounds td,table.rounds th{border:1px solid var(--line);padding:5px 10px}
+.nat,.check{display:none}
+body.practice .nat{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0 4px}
+body.practice .check{display:inline-block;margin-top:12px;margin-right:8px;border-radius:8px}
+.nat label{display:inline-flex;gap:6px;align-items:center;font:600 .92rem/1 var(--mono)}
+.nat input{width:86px;font:500 .95rem/1 var(--mono);padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink)}
+.nat input.good{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 10%, var(--surface))}
+.nat input.bad{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 8%, var(--surface))}
+.natmsg{font:600 .8rem/1 var(--mono);margin-left:4px}
+.natmsg.good{color:var(--ok)} .natmsg.bad{color:var(--bad)}
+.ansline{font-weight:700;color:var(--ok)}
+.prefs{font:500 .92rem/1.6 var(--mono)}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Sections">
+<p class="lbl2">Topics</p>
+<ol>
+<li><a href="#pattern" data-t="pattern">Exam pattern</a></li>
+<li><a href="#map" data-t="map">Formula map</a></li>
+<li><a href="#words" data-t="words">Key words</a></li>
+<li class="famgroup fam1"><a class="fam" href="#f1" data-t="f1">1 · Continuous choices</a></li>
+<li class="famgroup fam2"><a class="fam" href="#f2" data-t="f2">2 · Bayesian games</a></li>
+<li class="fam2"><a class="sub" href="#f2a" data-t="f2a">2A 2025 T2 set</a></li>
+<li class="fam2"><a class="sub" href="#f2b" data-t="f2b">2B Battle of the Sexes sets</a></li>
+<li class="famgroup fam3"><a class="fam" href="#f3" data-t="f3">3 · Repeated games</a></li>
+<li class="fam3"><a class="sub" href="#f3a" data-t="f3a">3A Finitely repeated</a></li>
+<li class="fam3"><a class="sub" href="#f3b" data-t="f3b">3B Grim trigger</a></li>
+<li class="famgroup fam4"><a class="fam" href="#f4" data-t="f4">4 · ESS</a></li>
+<li class="famgroup fam5"><a class="fam" href="#f5" data-t="f5">5 · Information cascades</a></li>
+<li class="famgroup fam6"><a class="fam" href="#f6" data-t="f6">6 · Stable matching</a></li>
+</ol>
+</nav>
+<div class="wrap">
+
+<header class="top">
+  <a class="home" href="../../">← All courses</a>
+  <p class="kicker">Game Theory · Quiz 2</p>
+  <h1>Revision Notes</h1>
+  <p class="lede">Short notes, one worked example per idea, and every past question from the last three Quiz 2 papers with full solutions.</p>
+</header>
+
+<div class="bar">
+  <button id="practiceBtn" type="button" aria-pressed="false">Practice</button>
+  <div class="seg" role="group" aria-label="Filter by paper">
+    <button class="pf on" data-p="all" type="button">All</button>
+    <button class="pf" data-p="p26" type="button">2026 T2</button>
+    <button class="pf" data-p="p25b" type="button">2025 T3</button>
+    <button class="pf" data-p="p25a" type="button">2025 T2</button>
+  </div>
+  <div class="end">
+    <span id="score" class="score" hidden></span>
+    <button id="themeBtn" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</div>
+<p class="hint">Turn on <b>Practice</b> to hide the answers. Click an option, or type your answer and press <b>Check</b>. You can try again as many times as you like. Fractions like 1/3 are accepted.</p>
+
+<h4>Contents</h4>
+<ol class="toc">
+  <li><a href="#pattern">Exam pattern</a>
+    <ul><li><a href="#map">Formula map</a> · <a href="#words">Key words</a></li></ul></li>
+  <li class="fam1"><a href="#f1">Topic 1 · Games with continuous choices</a>
+    <ul><li>Best response function, Nash equilibrium, binding agreement</li></ul></li>
+  <li class="fam2"><a href="#f2">Topic 2 · Bayesian games</a>
+    <ul><li><a href="#f2a">Two-type game</a> · <a href="#f2b">Battle of the Sexes variant</a></li></ul></li>
+  <li class="fam3"><a href="#f3">Topic 3 · Repeated games</a>
+    <ul><li><a href="#f3a">Finitely repeated</a> · <a href="#f3b">Infinitely repeated, grim trigger</a></li></ul></li>
+  <li class="fam4"><a href="#f4">Topic 4 · Evolutionarily stable strategy</a></li>
+  <li class="fam5"><a href="#f5">Topic 5 · Information cascades</a></li>
+  <li class="fam6"><a href="#f6">Topic 6 · Stable matching</a></li>
+</ol>
+
+<!-- ================= EXAM PATTERN ================= -->
+<h2 id="pattern" style="margin-top:56pxmargin-bottom:6px">Exam pattern</h2>
+<div class="card">
+  <dl class="facts">
+    <div><dt>Section marks</dt><dd>25</dd></div>
+    <div><dt>Question groups</dt><dd>6 to 7</dd></div>
+    <div><dt>Negative marking</dt><dd>None</dd></div>
+    <div><dt>Marks per sub-question</dt><dd>0.5 to 2</dd></div>
+  </dl>
+  <p>Each group gives one game or one data set, followed by 2 to 10 small sub-questions. Question types are MCQ, numeric fill-in (NAT) and letter fill-in. The same six topics have come in all three papers, often with only the numbers changed. So if you can solve every question on this page, you are well prepared.</p>
+  <div class="tbl"><table>
+    <tr><th>Topic</th><th>2025 T2</th><th>2025 T3</th><th>2026 T2</th></tr>
+    <tr><td><a href="#f1">1 · Continuous choices</a></td><td>Q123 to Q127</td><td>none</td><td>none</td></tr>
+    <tr><td><a href="#f2">2 · Bayesian games</a></td><td>Q120 to Q122</td><td>Q328 to Q337</td><td>Q8 to Q17</td></tr>
+    <tr><td><a href="#f3">3 · Repeated games</a></td><td>Q128 to Q130</td><td>Q338 to Q339</td><td>Q2 to Q7, Q30 to Q32</td></tr>
+    <tr><td><a href="#f4">4 · ESS</a></td><td>Q131 to Q132</td><td>Q322 to Q323</td><td>Q18 to Q19</td></tr>
+    <tr><td><a href="#f5">5 · Information cascades</a></td><td>Q133 to Q138</td><td>Q315 to Q321</td><td>Q24 to Q29</td></tr>
+    <tr><td><a href="#f6">6 · Stable matching</a></td><td>Q139 to Q143</td><td>Q324 to Q327</td><td>Q20 to Q23</td></tr>
+  </table></div>
+</div>
+
+<!-- ================= MAP ================= -->
+<h2 id="map" style="margin-top:56px">Formula map</h2>
+<div class="card tbl">
+<table class="map">
+<tr><th>Use it when the question asks…</th><th>Formula or rule</th><th>Section</th></tr>
+
+<tr class="fam fam1"><td colspan="3"><a href="#f1">1 · Continuous choices</a></td></tr>
+<tr><td>Best response to the other player's choice</td><td class="f">\( \frac{\partial v_i}{\partial a_i} = 0 \), solve for \(a_i\)</td><td><a href="#f1">1</a></td></tr>
+<tr><td>Symmetric Nash equilibrium</td><td class="f">put \(a_1 = a_2 = a\) in the best response</td><td><a href="#f1">1</a></td></tr>
+<tr><td>Binding agreement</td><td class="f">make \(v_1 + v_2\) as large as possible</td><td><a href="#f1">1</a></td></tr>
+
+<tr class="fam fam2"><td colspan="3"><a href="#f2">2 · Bayesian games</a></td></tr>
+<tr><td>Player 1's expected payoff against a type plan</td><td class="f">\( p\,u_1(\text{vs type 1}) + (1-p)\,u_1(\text{vs type 2}) \)</td><td><a href="#f2">2</a></td></tr>
+<tr><td>Bayesian Nash equilibrium</td><td class="f">each type best responds, player 1 best responds to the plan</td><td><a href="#f2">2</a></td></tr>
+
+<tr class="fam fam3"><td colspan="3"><a href="#f3">3 · Repeated games</a></td></tr>
+<tr><td>Finitely repeated, last period</td><td class="f">play the stage Nash equilibrium (backward induction)</td><td><a href="#f3a">3A</a></td></tr>
+<tr><td>Two-period payoff table</td><td class="f">add first-period payoffs to every cell</td><td><a href="#f3a">3A</a></td></tr>
+<tr><td>Grim trigger, smallest \(\delta\)</td><td class="f">\( \delta \ge \frac{d - c}{d - p} \)</td><td><a href="#f3b">3B</a></td></tr>
+
+<tr class="fam fam4"><td colspan="3"><a href="#f4">4 · Evolutionarily stable strategy</a></td></tr>
+<tr><td>Is strategy \(s\) an ESS?</td><td class="f">\( u(s,s) > u(t,s) \), or tie and \( u(s,t) > u(t,t) \)</td><td><a href="#f4">4</a></td></tr>
+
+<tr class="fam fam5"><td colspan="3"><a href="#f5">5 · Information cascades</a></td></tr>
+<tr><td>Chance of a sequence of balls</td><td class="f">multiply the chance of each ball</td><td><a href="#f5">5</a></td></tr>
+<tr><td>Total chance of a sequence</td><td class="f">\( \tfrac12 P(\text{seq} \mid B) + \tfrac12 P(\text{seq} \mid R) \)</td><td><a href="#f5">5</a></td></tr>
+<tr><td>Chance the urn is red-majority</td><td class="f">\( \frac{P(\text{seq} \mid R)}{P(\text{seq} \mid R) + P(\text{seq} \mid B)} \)</td><td><a href="#f5">5</a></td></tr>
+
+<tr class="fam fam6"><td colspan="3"><a href="#f6">6 · Stable matching</a></td></tr>
+<tr><td>Who is paired with whom</td><td class="f">Gale-Shapley, men propose, women hold the best offer</td><td><a href="#f6">6</a></td></tr>
+</table>
+</div>
+
+<!-- ================= KEY WORDS ================= -->
+<h2 id="words" style="margin-top:56pxmargin-bottom:6px">Key words</h2>
+<div class="card tbl">
+<table class="gloss">
+<tr class="grp"><td colspan="2">Basic game words</td></tr>
+<tr><td>Payoff</td><td>The score a player gets from an outcome. In a table cell like (3, 1), the first number is the row player's payoff and the second is the column player's.</td></tr>
+<tr><td>Best response</td><td>The action that gives a player the highest payoff, when the other player's action is taken as fixed.</td></tr>
+<tr><td>Nash equilibrium (NE)</td><td>A pair of actions where each player is already playing a best response. Nobody gains by changing alone.</td></tr>
+<tr><td>Dominant strategy</td><td>An action that is best for a player whatever the other player does.</td></tr>
+<tr><td>Symmetric game</td><td>Both players have the same actions, and swapping the players swaps the payoffs.</td></tr>
+<tr class="grp"><td colspan="2">Bayesian games</td></tr>
+<tr><td>Type</td><td>Private information of a player, for example "wants to meet" or "wants to avoid". Only that player knows it.</td></tr>
+<tr><td>Belief (prior)</td><td>The chance the other player gives to each type, for example 1/2 and 1/2.</td></tr>
+<tr><td>Type plan</td><td>What each type of player 2 does, written as (action of type 1, action of type 2).</td></tr>
+<tr><td>Bayesian Nash equilibrium (BNE)</td><td>Every type of every player plays a best response, using expected payoffs where needed.</td></tr>
+<tr class="grp"><td colspan="2">Repeated games</td></tr>
+<tr><td>Stage game</td><td>The one-shot game that is played again and again.</td></tr>
+<tr><td>Backward induction</td><td>Solve the last period first, then move back one period at a time.</td></tr>
+<tr><td>Discount factor (\(\delta\))</td><td>How much a rupee of payoff next period is worth today. \(0 &lt \delta &lt 1\). A bigger \(\delta\) means the player is more patient.</td></tr>
+<tr><td>Grim trigger</td><td>Cooperate as long as everyone has cooperated. If anyone deviates even once, play the stage Nash equilibrium forever after.</td></tr>
+<tr><td>Subgame perfect equilibrium (SPE)</td><td>An equilibrium where the strategies are best responses in every part of the game, including after a deviation.</td></tr>
+<tr class="grp"><td colspan="2">Evolution, cascades and matching</td></tr>
+<tr><td>ESS</td><td>Evolutionarily stable strategy. If almost everyone plays it, a small group of mutants playing something else cannot do better.</td></tr>
+<tr><td>Signal</td><td>Private information a person gets, like the colour of the ball she draws.</td></tr>
+<tr><td>Posterior</td><td>The updated chance of something after seeing data, found by Bayes' rule.</td></tr>
+<tr><td>Information cascade</td><td>People ignore their own signal and copy what earlier people did, because the earlier choices carry more information.</td></tr>
+<tr><td>Blocking pair</td><td>A man and a woman, not matched to each other, who both prefer each other to their current partners.</td></tr>
+<tr><td>Stable matching</td><td>A matching with no blocking pair.</td></tr>
+<tr><td>Gale-Shapley algorithm</td><td>The deferred acceptance method. One side proposes in order of preference, the other side holds its best offer so far.</td></tr>
+</table>
+</div>
+
+<!-- ================= TOPIC 1 ================= -->
+<section class="fam fam1">
+<h2 id="f1"><span class="num">1</span>Games with continuous choices</h2>
+<div class="big">
+  <p><b>The idea.</b> In some games a player can choose any number in a range, for example 0 to 2 hours of advertising. We cannot draw a table for this. Instead we find each player's <b>best response function</b>, which gives the best choice for every possible choice of the other player. The Nash equilibrium is where the two best responses meet.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main rule</span>
+  <div class="formula">\[ \frac{\partial v_i}{\partial a_i} = 0 \quad\Rightarrow\quad a_i = BR_i(a_j) \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(a_i\)</td><td>My own choice (the number I pick)</td></tr>
+    <tr><td>\(a_j\)</td><td>The other player's choice, treated as a fixed number</td></tr>
+    <tr><td>\(v_i\)</td><td>My payoff</td></tr>
+    <tr><td>\(BR_i(a_j)\)</td><td>My best choice when the other player picks \(a_j\)</td></tr>
+  </table></div>
+  <p><b>Steps:</b></p>
+  <ol class="recipe">
+    <li>Write player \(i\)'s payoff. Treat the other player's choice \(a_j\) as a constant.</li>
+    <li>Differentiate with respect to \(a_i\) and set it equal to 0. Solve for \(a_i\). This is the best response.</li>
+    <li>Check that the answer lies inside the allowed range. If it goes outside, take the nearest end of the range.</li>
+    <li><b>Nash equilibrium:</b> both players best respond at the same time. In a symmetric game, put \(a_1 = a_2 = a\) and solve \(a = BR(a)\).</li>
+    <li><b>Binding agreement:</b> if the players can sign a contract, they choose the actions that make the <b>total</b> payoff \(v_1 + v_2\) as large as possible.</li>
+  </ol>
+  <div class="note"><b>Mini example:</b> \( v_i = 3a_i - a_i^2 - a_i a_j \). <br>
+    Differentiate: \( 3 - 2a_i - a_j = 0 \), so \( a_i = \frac{3 - a_j}{2} \). <br>
+    If the other player picks 1, my best response is \( (3-1)/2 = 1 \). <br>
+    Symmetric NE: \( a = \frac{3-a}{2} \Rightarrow 2a = 3 - a \Rightarrow a = 1 \). Payoff \( = 3 - 1 - 1 = 1 \) each. <br>
+    Together: if both pick the same \(a\), each gets \(3a - 2a^2\). This is largest at \(a = 3/4\), giving \(9/8 = 1.125\) each, which is more than 1. So signing an agreement helps both.</div>
+  <div class="trap"><b>Trap:</b> When you find player 2's best response, \(a_2\) is the "own" choice and \(a_1\) is the "other" choice. Swap the roles in the payoff formula carefully. Also, the best response is a number, so a question like "If player 1 chooses 2, what does player 2 choose?" needs you to put \(a_1 = 2\) into \(BR_2\).</div>
+</div>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T2 · Q123 to Q130 · Data</span>
+  <p>Each one of two political parties can choose to buy time on commercial radio shows to broadcast negative ad campaigns against their rival. These choices are made simultaneously. Due to government regulation, it is forbidden to buy more than 2 hours of negative campaign time, so that each party cannot choose an amount of negative campaigning above 2 hours. Given a pair of choices \((a_1, a_2)\), the payoff of party \(i\) is given by the following function:</p>
+  <div class="formula">\[ v_i(a_1, a_2) = a_i - 2a_j + a_i a_j - a_i^2 \]</div>
+  <p>Write the normal form representation of this game and answer the given sub-questions. (Q128 to Q130 are in <a href="#f3b">Topic 3B</a>.)</p>
+  <p class="qs">Best response for this game: \( \frac{\partial v_i}{\partial a_i} = 1 + a_j - 2a_i = 0 \Rightarrow a_i = \frac{1 + a_j}{2} \).</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q123</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>If player 1 chooses 2 hours as his action, the best response of player 2 will be</p>
+  <ol class="opts"><li class="ok">1.5</li><li>1</li><li>1.25</li><li>0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Player 2's payoff: \( v_2 = a_2 - 2a_1 + a_1a_2 - a_2^2 \).</li>
+      <li>Differentiate with respect to \(a_2\): \( 1 + a_1 - 2a_2 = 0 \Rightarrow a_2 = \frac{1 + a_1}{2} \).</li>
+      <li>Put \(a_1 = 2\): \( a_2 = \frac{1 + 2}{2} = 1.5 \). This is inside 0 to 2, so it is allowed.</li>
+    </ol>
+    <p>Answer: <b>A, 1.5</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q124</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>How much negative campaign time will each player choose under a symmetric and unique Nash equilibrium?</p>
+  <ol class="opts"><li>1.5</li><li class="ok">1</li><li>1.25</li><li>0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Symmetric, so put \(a_1 = a_2 = a\) in the best response \( a = \frac{1 + a}{2} \).</li>
+      <li>\( 2a = 1 + a \Rightarrow a = 1 \).</li>
+    </ol>
+    <p>Answer: <b>B, 1 hour each</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q125</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Equilibrium payoff of each player will be</p>
+  <ol class="opts"><li>-1.5</li><li>1</li><li class="ok">-1</li><li>0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>Put \(a_1 = a_2 = 1\): \( v_i = 1 - 2(1) + (1)(1) - 1^2 = 1 - 2 + 1 - 1 = -1 \).</li></ol>
+    <p>Answer: <b>C, -1</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q126, Q127</span><span class="paper p25a">2025 T2</span><span class="tag">NAT · 1 mark each</span></div>
+  <p>If the parties could sign a binding agreement on how much to campaign, what levels would they choose? \(a_1 = \_\_\_\) and \(a_2 = \_\_\_\)</p>
+  <div class="nat"><label>a1 = <input type="text" inputmode="decimal" data-ans="0" aria-label="a1"></label><label>a2 = <input type="text" inputmode="decimal" data-ans="0" aria-label="a2"></label></div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>With a binding agreement, the parties maximise the total payoff.</li>
+      <li>\( v_1 + v_2 = (a_1 - 2a_2 + a_1a_2 - a_1^2) + (a_2 - 2a_1 + a_1a_2 - a_2^2) = -(a_1 + a_2) - (a_1 - a_2)^2 \).</li>
+      <li>Both parts are 0 or negative when \(a_1, a_2 \ge 0\). So the largest total is 0, and it comes at \(a_1 = a_2 = 0\).</li>
+    </ol>
+    <p class="ansline">Answer: a1 = 0, a2 = 0.</p>
+    <p class="why">Negative campaigning only hurts both parties. In the NE they each get -1, but with an agreement to not campaign they each get 0.</p>
+  </div>
+</div>
+</section>
+
+<!-- ================= TOPIC 2 ================= -->
+<section class="fam fam2">
+<h2 id="f2"><span class="num">2</span>Bayesian games (incomplete information)</h2>
+<div class="big">
+  <p><b>The idea.</b> Player 2 has a private <b>type</b>, for example "wants to meet player 1" or "wants to avoid player 1". Player 2 knows her own type. Player 1 does not, and only knows the chance of each type. So a strategy for player 2 is a <b>type plan</b>: what each type does, written as (action of type 1, action of type 2). Player 1 cannot see the type, so she compares <b>expected</b> payoffs.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ EU_1(x) = p \cdot u_1(x,\ \text{type 1's action}) + (1-p) \cdot u_1(x,\ \text{type 2's action}) \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(x\)</td><td>Player 1's action, for example B or S</td></tr>
+    <tr><td>\(p\)</td><td>Chance of type 1 (often 1/2)</td></tr>
+    <tr><td>\(u_1\)</td><td>Player 1's payoff, the first number in a cell</td></tr>
+  </table></div>
+  <p><b>Steps to find the Bayesian Nash equilibrium (BNE):</b></p>
+  <ol class="recipe">
+    <li>For <b>each type</b> of player 2, use only that type's table and her payoff (second number). Find her best response to each action of player 1.</li>
+    <li>Make player 1's expected payoff table. Rows are player 1's actions. Columns are the four type plans (B,B), (B,S), (S,B), (S,S).</li>
+    <li>Try each action of player 1. Read off what each type does against it. This gives one type plan.</li>
+    <li>In the expected payoff table, check if player 1's action is the best reply to that plan. If yes, you have a BNE.</li>
+  </ol>
+  <div class="note"><b>Mini example:</b> Each type has chance 1/2. Suppose player 1 plays B. Against type 1 playing B she gets 2, and against type 2 playing S she gets 0. Then her expected payoff against the plan (B, S) is \( \tfrac12 \times 2 + \tfrac12 \times 0 = 1 \).</div>
+  <div class="trap"><b>Trap:</b> In a type plan, the first letter is the type in the <b>left</b> table and the second letter is the type in the <b>right</b> table. Keep this order. Also, player 1's payoff can be the same in both tables. Only player 2's payoffs change with type.</div>
+</div>
+
+<h3 id="f2a"><span class="num">2A</span>Two-type game with \(\theta\)</h3>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T2 · Q120 to Q122 · Data</span>
+  <p><b>(Bayesian Game)</b> Consider a two-player game in which the payoffs depend on \(\theta\), and actions are as in the following table:</p>
+  <div class="mats">
+    <figure><figcaption>\(\theta = 0\)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>L</th><th>R</th></tr>
+      <tr><th>U</th><td>1, -1</td><td>-1, 1</td></tr>
+      <tr><th>D</th><td>-1, 1</td><td>1, -1</td></tr></table></figure>
+    <figure><figcaption>\(\theta = 1\)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>L</th><th>R</th></tr>
+      <tr><th>U</th><td>1, 1</td><td>-1, -1</td></tr>
+      <tr><th>D</th><td>-1, 1</td><td>1, -1</td></tr></table></figure>
+  </div>
+  <p>Where \( \Pr(\theta = 0) = \Pr(\theta = 1) = \tfrac12 \). Player 2 knows exactly what value \(\theta\) has, whereas player 1 does not know.</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q120</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Under Bayesian Nash Eq., player 1 will play</p>
+  <ol class="opts"><li class="ok">U</li><li>D</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Type \(\theta = 1\): against U, L gives 1 and R gives -1. Against D, L gives 1 and R gives -1. So this type always plays <b>L</b>.</li>
+      <li>Type \(\theta = 0\): against U, R gives 1 (better than -1). Against D, L gives 1. So this type plays <b>R against U</b> and <b>L against D</b>.</li>
+      <li>Try player 1 = U. The plan is (R, L). Player 1's expected payoffs: U gives \( \tfrac12(-1) + \tfrac12(1) = 0 \). D gives \( \tfrac12(1) + \tfrac12(-1) = 0 \). U is a best reply (a tie), so this is a BNE.</li>
+      <li>Try player 1 = D. The plan is (L, L). U gives \( \tfrac12(1) + \tfrac12(1) = 1 \) and D gives \(-1\). Player 1 would switch to U, so this is not a BNE.</li>
+    </ol>
+    <p>BNE: player 1 plays U, type \(\theta=0\) plays R, type \(\theta=1\) plays L. Answer: <b>A, U</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q121</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Under Bayesian Nash Eq., player 2, who knows that \(\theta = 0\) will play</p>
+  <ol class="opts"><li>L</li><li class="ok">R</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Player 1 plays U (from Q120). In the \(\theta = 0\) table, against U, player 2 gets -1 from L and 1 from R. Answer: <b>B, R</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q122</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Under Bayesian Nash Eq., player 2, who knows that \(\theta = 1\) will play</p>
+  <ol class="opts"><li class="ok">L</li><li>R</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>In the \(\theta = 1\) table, L gives player 2 a payoff of 1 in both rows and R gives -1. So L is dominant for this type. Answer: <b>A, L</b>.</p>
+  </div>
+</div>
+
+<h3 id="f2b"><span class="num">2B</span>Battle of the Sexes with a "meet or avoid" type</h3>
+<p class="qs">Both papers below use the same question frame. Player 1 fills an expected payoff table with unknowns, then finds the BNE. Only the numbers change.</p>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · Q328 to Q337 · Data</span>
+  <p><b>(Bayesian Game)</b> Consider a variant of the situation modelled by Battle of Sexes (BoS) (as discussed in lectures) in which player 1 is unsure whether player 2 prefers to go out with her or prefers to avoid her, whereas player 2, as before, knows player 1's preferences. Specifically, suppose player 1 thinks that with probability 1/2 player 2 wants to go out with her, and with probability 1/2 player 2 wants to avoid her. The situation is depicted in the following matrix of a static game with incomplete information:</p>
+  <div class="mats">
+    <figure><figcaption>Prob. 1/2 · 2 wishes to meet 1</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>B</th><th>S</th></tr>
+      <tr><th>B</th><td>3, 1</td><td>0, 0</td></tr>
+      <tr><th>S</th><td>0, 0</td><td>1, 3</td></tr></table></figure>
+    <figure><figcaption>Prob. 1/2 · 2 wishes to avoid 1</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>B</th><th>S</th></tr>
+      <tr><th>B</th><td>3, 0</td><td>0, 3</td></tr>
+      <tr><th>S</th><td>0, 1</td><td>1, 0</td></tr></table></figure>
+  </div>
+  <p>With the help of this game matrix, we may come up with the following table depicting expected payoff of player 1 corresponding to different actions of both types of player 2.</p>
+  <table class="pm"><tr><th class="corner"></th><th>(B, B)</th><th>(B, S)</th><th>(S, B)</th><th>(S, S)</th></tr>
+    <tr><th>B</th><td>a</td><td>b</td><td>c</td><td>d</td></tr>
+    <tr><th>S</th><td>p</td><td>q</td><td>r</td><td>t</td></tr></table>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q328 to Q335</span><span class="paper p25b">2025 T3</span><span class="tag">NAT · 0.5 marks each</span></div>
+  <p>Find out the values of a, b, c, d, p, q, r and t.</p>
+  <div class="nat">
+    <label>a = <input type="text" inputmode="decimal" data-ans="3" aria-label="a"></label>
+    <label>b = <input type="text" inputmode="decimal" data-ans="1.5" aria-label="b"></label>
+    <label>c = <input type="text" inputmode="decimal" data-ans="1.5" aria-label="c"></label>
+    <label>d = <input type="text" inputmode="decimal" data-ans="0" aria-label="d"></label>
+    <label>p = <input type="text" inputmode="decimal" data-ans="0" aria-label="p"></label>
+    <label>q = <input type="text" inputmode="decimal" data-ans="0.5" aria-label="q"></label>
+    <label>r = <input type="text" inputmode="decimal" data-ans="0.5" aria-label="r"></label>
+    <label>t = <input type="text" inputmode="decimal" data-ans="1" aria-label="t"></label>
+  </div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Player 1's own payoff (first number) is the same in both tables: (B,B) = 3, (B,S) = 0, (S,B) = 0, (S,S) = 1. In each column, the first letter is the "meet" type and the second is the "avoid" type.</p>
+    <ol>
+      <li>\( a = \tfrac12(3) + \tfrac12(3) = 3 \) and \( b = \tfrac12(3) + \tfrac12(0) = 1.5 \)</li>
+      <li>\( c = \tfrac12(0) + \tfrac12(3) = 1.5 \) and \( d = \tfrac12(0) + \tfrac12(0) = 0 \)</li>
+      <li>\( p = \tfrac12(0) + \tfrac12(0) = 0 \) and \( q = \tfrac12(0) + \tfrac12(1) = 0.5 \)</li>
+      <li>\( r = \tfrac12(1) + \tfrac12(0) = 0.5 \) and \( t = \tfrac12(1) + \tfrac12(1) = 1 \)</li>
+    </ol>
+    <p class="ansline">Answer: a = 3, b = 1.5, c = 1.5, d = 0, p = 0, q = 0.5, r = 0.5, t = 1.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q336</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>What is the Bayesian Nash equilibrium strategy of player 1 in this game?</p>
+  <ol class="opts"><li class="ok">B</li><li>S</li><li>Either of the two</li><li>None of the two</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>"Meet" type: against B, she gets 1 from B and 0 from S, so B. Against S, she gets 3 from S, so S.</li>
+      <li>"Avoid" type: against B, she gets 0 from B and 3 from S, so S. Against S, she gets 1 from B, so B.</li>
+      <li>Player 1 = B gives the plan (B, S). From the table, B gives b = 1.5 and S gives q = 0.5. B is best, so this is a BNE.</li>
+      <li>Player 1 = S gives the plan (S, B). B gives c = 1.5 and S gives r = 0.5. Player 1 would switch to B, so no BNE here.</li>
+    </ol>
+    <p>Answer: <b>A, B</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q337</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>What is the Bayesian Nash equilibrium strategy of both types of player 2 in this game?</p>
+  <ol class="opts"><li>(S, B)</li><li class="ok">(B, S)</li><li>(S, S)</li><li>(B, B)</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>From Q336, player 1 plays B. The "meet" type follows her and plays B. The "avoid" type goes the other way and plays S. Answer: <b>B, (B, S)</b>.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T2 · Q8 to Q17 · Data</span>
+  <p><b>(Bayesian Game)</b> Consider a variant of the situation modelled by Battle of Sexes (BoS) (as discussed in lectures) in which player 1 is unsure whether player 2 prefers to go out with her or prefers to avoid her, whereas player 2, as before, knows player 1's preferences. Specifically, suppose player 1 thinks that with probability 1/2 player 2 wants to go out with her, and with probability 1/2 player 2 wants to avoid her. The situation is depicted in the following matrix of a static game with incomplete information:</p>
+  <div class="mats">
+    <figure><figcaption>Prob. 1/2 · 2 wishes to meet 1</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>B</th><th>S</th></tr>
+      <tr><th>B</th><td>1, 2</td><td>0, 0</td></tr>
+      <tr><th>S</th><td>0, 0</td><td>2, 1</td></tr></table></figure>
+    <figure><figcaption>Prob. 1/2 · 2 wishes to avoid 1</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>B</th><th>S</th></tr>
+      <tr><th>B</th><td>1, 0</td><td>0, 1</td></tr>
+      <tr><th>S</th><td>0, 2</td><td>2, 0</td></tr></table></figure>
+  </div>
+  <p>With the help of this game matrix, we may come up with the following table depicting expected payoff of player 1 corresponding to different actions of both types of player 2.</p>
+  <table class="pm"><tr><th class="corner"></th><th>(B, B)</th><th>(B, S)</th><th>(S, B)</th><th>(S, S)</th></tr>
+    <tr><th>B</th><td>a</td><td>b</td><td>c</td><td>d</td></tr>
+    <tr><th>S</th><td>p</td><td>q</td><td>r</td><td>t</td></tr></table>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q8 to Q15</span><span class="paper p26">2026 T2</span><span class="tag">NAT · 0.5 marks each</span></div>
+  <p>Find out the values of a, b, c, d, p, q, r and t.</p>
+  <div class="nat">
+    <label>a = <input type="text" inputmode="decimal" data-ans="1" aria-label="a"></label>
+    <label>b = <input type="text" inputmode="decimal" data-ans="0.5" aria-label="b"></label>
+    <label>c = <input type="text" inputmode="decimal" data-ans="0.5" aria-label="c"></label>
+    <label>d = <input type="text" inputmode="decimal" data-ans="0" aria-label="d"></label>
+    <label>p = <input type="text" inputmode="decimal" data-ans="0" aria-label="p"></label>
+    <label>q = <input type="text" inputmode="decimal" data-ans="1" aria-label="q"></label>
+    <label>r = <input type="text" inputmode="decimal" data-ans="1" aria-label="r"></label>
+    <label>t = <input type="text" inputmode="decimal" data-ans="2" aria-label="t"></label>
+  </div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Player 1's own payoff is the same in both tables: (B,B) = 1, (B,S) = 0, (S,B) = 0, (S,S) = 2.</p>
+    <ol>
+      <li>\( a = \tfrac12(1) + \tfrac12(1) = 1 \) and \( b = \tfrac12(1) + \tfrac12(0) = 0.5 \)</li>
+      <li>\( c = \tfrac12(0) + \tfrac12(1) = 0.5 \) and \( d = 0 \)</li>
+      <li>\( p = 0 \) and \( q = \tfrac12(0) + \tfrac12(2) = 1 \)</li>
+      <li>\( r = \tfrac12(2) + \tfrac12(0) = 1 \) and \( t = \tfrac12(2) + \tfrac12(2) = 2 \)</li>
+    </ol>
+    <p class="ansline">Answer: a = 1, b = 0.5, c = 0.5, d = 0, p = 0, q = 1, r = 1, t = 2.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q16</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>What is the Bayesian Nash equilibrium strategy of player 1 in this game?</p>
+  <ol class="opts"><li>B</li><li class="ok">S</li><li>Either of the two</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>"Meet" type: against B she gets 2 from B, so B. Against S she gets 1 from S, so S.</li>
+      <li>"Avoid" type: against B she gets 1 from S, so S. Against S she gets 2 from B, so B.</li>
+      <li>Player 1 = B gives the plan (B, S). B gives b = 0.5 but S gives q = 1. Player 1 would switch, so no BNE.</li>
+      <li>Player 1 = S gives the plan (S, B). B gives c = 0.5 and S gives r = 1. S is best, so this is a BNE.</li>
+    </ol>
+    <p>Answer: <b>B, S</b>.</p>
+    <p class="why">This is the opposite of the 2025 T3 answer. In 2025 T3 player 1 liked B more (3 vs 1), here she likes S more (2 vs 1). Always work it out, do not copy an old answer.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q17</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>What is the Bayesian Nash equilibrium strategy of both types of player 2 in this game?</p>
+  <ol class="opts"><li>(B, S)</li><li>(B, B)</li><li class="ok">(S, B)</li><li>(S, S)</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Player 1 plays S. The "meet" type follows and plays S. The "avoid" type plays B. Answer: <b>C, (S, B)</b>.</p>
+  </div>
+</div>
+</section>
+
+<!-- ================= TOPIC 3 ================= -->
+<section class="fam fam3">
+<h2 id="f3"><span class="num">3</span>Repeated games</h2>
+<div class="big">
+  <p><b>The idea.</b> The same one-shot game (the <b>stage game</b>) is played again and again. What players can do depends on whether there is a known last round.</p>
+  <p><b>Known last round (finite):</b> solve from the end. Cooperation falls apart.</p>
+  <p><b>No last round (infinite):</b> the threat of future punishment can keep players cooperating, if they are patient enough.</p>
+</div>
+
+<h3 id="f3a"><span class="num">3A</span>Finitely repeated games</h3>
+<div class="card">
+  <span class="lbl">Main rule</span>
+  <ol class="recipe">
+    <li><b>Last period:</b> there is no future, so it is just the one-shot game. Players play its Nash equilibrium. In the Prisoner's Dilemma, Defect is dominant in the last period <b>whatever happened before</b>.</li>
+    <li><b>Backward induction:</b> since the last period is fixed, the second last period also has no future effect. So players defect there too, and so on back to period 1.</li>
+    <li>If the stage game has a <b>unique</b> NE, the finitely repeated game has the same NE in every period.</li>
+    <li><b>Two-period payoff table:</b> total payoff = first period payoff + second period payoff. So add the first-period payoffs to every cell of the stage game.</li>
+  </ol>
+  <div class="note"><b>Mini example:</b> Stage game with (C,C) = (3,3), (C,D) = (0,5), (D,C) = (5,0), (D,D) = (1,1). If period 1 ends at (D,D), add 1 to every number. The period-2 table becomes (4,4), (1,6), (6,1), (2,2). Defect is still dominant, so the game ends at (2,2) in total.</div>
+  <div class="trap"><b>Trap:</b> Read which player is on the rows and which is on the columns. In 2026 T2, player 1 is on top (columns). Here it does not change the answer, because we add the same number to both payoffs in every cell.</div>
+</div>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · Q338 to Q339 · Data</span>
+  <p>Consider the following prisoners' dilemma game and answer the given sub-questions.</p>
+  <table class="pm"><tr><th class="corner"></th><th>Cooperate</th><th>Defect</th></tr>
+    <tr><th>Cooperate</th><td>2, 2</td><td>0, 3</td></tr>
+    <tr><th>Defect</th><td>3, 0</td><td>1, 1</td></tr></table>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q338</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Unique NE of this game is</p>
+  <ol class="opts"><li class="ok">(Defect, Defect)</li><li>(Cooperate, Cooperate)</li><li>Both (Defect, Defect) &amp (Cooperate, Cooperate)</li><li>None of these</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>If the other cooperates, Defect gives 3 and Cooperate gives 2. If the other defects, Defect gives 1 and Cooperate gives 0.</li>
+    <li>Defect is better in both cases, so it is dominant for both players.</li></ol>
+    <p>Answer: <b>A, (Defect, Defect)</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q339</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>Suppose, this game is repeatedly played finite times</p>
+  <ol class="opts">
+    <li>In the last period Cooperate is a dominant strategy irrespective of history of the game</li>
+    <li class="ok">In the last period Defect is a dominant strategy irrespective of history of the game</li>
+    <li>In the last period Cooperate is a dominant strategy for a particular game history</li>
+    <li>In the last period Defect is a dominant strategy for a particular game history</li>
+  </ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>In the last period there is no tomorrow to reward or punish anyone. Past payoffs are already fixed and get added to every cell equally. So the last period is just the one-shot game, where Defect is dominant, no matter what the history was. Answer: <b>B</b>.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T2 · Q2 to Q7 · Data</span>
+  <p>Consider the following prisoners' dilemma game and answer the given sub-questions. (Player 1 is on the columns, player 2 on the rows.)</p>
+  <table class="pm"><tr><th class="corner"></th><th>P1: Cooperate</th><th>P1: Defect</th></tr>
+    <tr><th>P2: Cooperate</th><td>4, 4</td><td>1, 5</td></tr>
+    <tr><th>P2: Defect</th><td>5, 1</td><td>3, 3</td></tr></table>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q2</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Unique NE of this game is</p>
+  <ol class="opts"><li class="ok">(Defect, Defect)</li><li>(Cooperate, Cooperate)</li><li>Both</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Against Cooperate, Defect gives 5 instead of 4. Against Defect, Defect gives 3 instead of 1. Defect is dominant for both, so (Defect, Defect) is the unique NE. Answer: <b>A</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q3</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Suppose, this game is repeatedly played finite times</p>
+  <ol class="opts">
+    <li>In the last period Cooperate is a dominant strategy irrespective of history of the game</li>
+    <li class="ok">In the last period Defect is a dominant strategy irrespective of history of the game</li>
+    <li>In the last period Cooperate is a dominant strategy for a particular game history</li>
+    <li>In the last period Defect is a dominant strategy for a particular game history</li>
+  </ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Same reasoning as 2025 T3 Q339. The last period has no future, so Defect is dominant whatever the history. Answer: <b>B</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q4 to Q7</span><span class="paper p26">2026 T2</span><span class="tag">NAT · 0.5 marks each</span></div>
+  <p>Suppose, this game is repeatedly played for 2 times and in the first period, both players choose their dominant strategy. Derive the payoff matrix for the second period and find the value of the following unknowns that represent payoff at the end of the second period:</p>
+  <table class="pm"><tr><th class="corner"></th><th>P1: Cooperate</th><th>P1: Defect</th></tr>
+    <tr><th>P2: Cooperate</th><td>j, k</td><td>l, m</td></tr>
+    <tr><th>P2: Defect</th><td>p, q</td><td>r, s</td></tr></table>
+  <div class="nat">
+    <label>j = <input type="text" inputmode="decimal" data-ans="7" aria-label="j"></label>
+    <label>l = <input type="text" inputmode="decimal" data-ans="4" aria-label="l"></label>
+    <label>m = <input type="text" inputmode="decimal" data-ans="8" aria-label="m"></label>
+    <label>r = <input type="text" inputmode="decimal" data-ans="6" aria-label="r"></label>
+  </div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Period 1: both defect, so each gets 3.</li>
+      <li>Add 3 to every number in the stage game: (4,4) becomes (7,7), (1,5) becomes (4,8), (5,1) becomes (8,4), (3,3) becomes (6,6).</li>
+      <li>So j = 7, k = 7, l = 4, m = 8, p = 8, q = 4, r = 6, s = 6.</li>
+    </ol>
+    <p class="ansline">Answer: j = 7, l = 4, m = 8, r = 6.</p>
+  </div>
+</div>
+
+<h3 id="f3b"><span class="num">3B</span>Infinitely repeated games and grim trigger</h3>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ \underbrace{\frac{c}{1-\delta}}_{\text{keep the deal}} \ \ge\ \underbrace{d + \frac{\delta\, p}{1-\delta}}_{\text{cheat once, then punished}} \quad\Longleftrightarrow\quad \delta \ge \frac{d - c}{d - p} \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(c\)</td><td>Payoff each period from the agreed (cooperative) actions</td></tr>
+    <tr><td>\(d\)</td><td>Best one-time payoff from cheating, while the other player still sticks to the deal</td></tr>
+    <tr><td>\(p\)</td><td>Punishment payoff each period, which is the stage game Nash equilibrium payoff</td></tr>
+    <tr><td>\(\delta\)</td><td>Discount factor, between 0 and 1</td></tr>
+  </table></div>
+  <p><b>Steps:</b></p>
+  <ol class="recipe">
+    <li>Find the stage game Nash equilibrium. Its payoff is the punishment \(p\).</li>
+    <li>Find \(c\), the payoff from the agreed pair of actions.</li>
+    <li>Fix the other player at the agreed action. Find your best deviation and its payoff \(d\).</li>
+    <li>Put the numbers into \( \delta \ge \frac{d-c}{d-p} \).</li>
+  </ol>
+  <p class="qs">Why \(c/(1-\delta)\)? The stream \(c + c\delta + c\delta^2 + \dots\) adds up to \(c/(1-\delta)\).</p>
+  <div class="note"><b>Mini example:</b> Agreed payoff \(c = 3\), best cheat \(d = 5\), NE payoff \(p = 1\). <br>
+    \( \delta \ge \frac{5 - 3}{5 - 1} = \frac{2}{4} = \frac12 \). <br>
+    Check at \(\delta = 1/2\): keep the deal \( = 3 / 0.5 = 6 \). Cheat \( = 5 + 0.5 \times 1 / 0.5 = 6 \). Equal, so \(1/2\) is the cut-off.</div>
+  <div class="trap"><b>Trap:</b> The question may ask when the deal <b>cannot</b> be supported. Then the answer is the other side: \(\delta\) below the cut-off. Also, \(d\) is the best payoff against the <b>agreed</b> action of the other player, not the biggest number in the whole table.</div>
+</div>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T2 · Q128 to Q130 · Data</span>
+  <p>This uses the campaign game of <a href="#f1">Topic 1</a>: \( v_i(a_1, a_2) = a_i - 2a_j + a_i a_j - a_i^2 \), with \(0 \le a_i \le 2\). The stage NE is \(a_1 = a_2 = 1\) with payoff \(-1\) each, and the binding agreement is \(a_1 = a_2 = 0\).</p>
+  <p>Now assume that this game is repeated infinitely and the parties cooperate and sign a binding agreement on how much to campaign (according to Q126 and Q127).</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q128</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>What will be the payoff of each player in each stage game if they stick to this agreement?</p>
+  <ol class="opts"><li>-1.5</li><li>1</li><li>-1</li><li class="ok">0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>At \(a_1 = a_2 = 0\): \( v_i = 0 - 0 + 0 - 0 = 0 \). Answer: <b>D, 0</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q129</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>What should be the level of campaign a player should choose if he wants to deviate from the agreement to get the payoff of \( \tfrac14 \)?</p>
+  <ol class="opts"><li>1</li><li class="ok">1/2</li><li>1/3</li><li>1/4</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>The other player sticks to the deal, so \(a_j = 0\). My payoff becomes \( v_i = a_i - a_i^2 \).</li>
+      <li>Best response: \( a_i = \frac{1 + 0}{2} = \frac12 \).</li>
+      <li>Payoff \( = \tfrac12 - \tfrac14 = \tfrac14 \). This matches the question.</li>
+    </ol>
+    <p>Answer: <b>B, 1/2</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q130</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For which discount factors \( \delta \in (0, 1) \) can this agreement <b>not</b> be supported as a subgame perfect equilibrium of the infinitely repeated game?</p>
+  <ol class="opts"><li>\( \delta \ge \tfrac15 \)</li><li class="ok">\( \delta \le \tfrac15 \)</li><li>\( \delta \ge \tfrac13 \)</li><li>\( \delta \le \tfrac13 \)</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\(c = 0\) (Q128), \(d = \tfrac14\) (Q129), \(p = -1\) (stage NE payoff, Q125).</li>
+      <li>\( \delta \ge \frac{d - c}{d - p} = \frac{1/4 - 0}{1/4 + 1} = \frac{1/4}{5/4} = \frac15 \).</li>
+      <li>So the agreement holds for \(\delta \ge 1/5\), and cannot be supported for smaller \(\delta\).</li>
+    </ol>
+    <p>Answer: <b>B, \( \delta \le \tfrac15 \)</b>.</p>
+    <p class="why">Strictly, at exactly \(\delta = 1/5\) the player is indifferent, so the deal still just holds there. The official key uses "less than or equal to". Pick the option on the correct side of 1/5.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T2 · Q30 to Q32 · Data</span>
+  <p><b>Grim Trigger:</b> Consider the infinitely repeated game with discount factor \(\delta &lt 1\) of the following variant of the Prisoner's Dilemma:</p>
+  <table class="pm"><tr><th class="corner"></th><th>L</th><th>C</th><th>R</th></tr>
+    <tr><th>T</th><td>6, 6</td><td>-1, 7</td><td>-2, 8</td></tr>
+    <tr><th>M</th><td>7, -1</td><td>4, 4</td><td>-1, 5</td></tr>
+    <tr><th>B</th><td>8, -2</td><td>5, -1</td><td>0, 0</td></tr></table>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q30</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Unique NE of this game is</p>
+  <ol class="opts"><li>(T, L)</li><li class="ok">(B, R)</li><li>(M, C)</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Player 1: in every column, row B gives the most (8, 5, 0). So B is dominant.</li>
+      <li>Player 2: in every row, column R gives the most (8, 5, 0). So R is dominant.</li>
+    </ol>
+    <p>NE is (B, R) with payoff (0, 0). Answer: <b>B</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q31</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For which values of the discount factor \(\delta\) can the players support the pair of actions (M, C) played in every period?</p>
+  <ol class="opts"><li class="ok">\( \delta \ge \tfrac15 \)</li><li>\( \delta \ge \tfrac13 \)</li><li>\( \delta \ge \tfrac37 \)</li><li>\( \delta \ge \tfrac12 \)</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\(c = 4\) from (M, C). Punishment is the NE (B, R), so \(p = 0\).</li>
+      <li>If player 2 plays C, player 1's best move is B with payoff 5. So \(d = 5\).</li>
+      <li>\( \delta \ge \frac{5 - 4}{5 - 0} = \frac15 \).</li>
+    </ol>
+    <p>Answer: <b>A, \( \delta \ge \tfrac15 \)</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q32</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For which values of the discount factor \(\delta\) can the players support the pair of actions (T, L) played in every period?</p>
+  <ol class="opts"><li>\( \delta \ge \tfrac17 \)</li><li>\( \delta \ge 0 \)</li><li class="ok">\( \delta \ge \tfrac14 \)</li><li>\( \delta \ge \tfrac12 \)</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\(c = 6\) from (T, L), and \(p = 0\).</li>
+      <li>If player 2 plays L, player 1's best move is B with payoff 8. So \(d = 8\).</li>
+      <li>\( \delta \ge \frac{8 - 6}{8 - 0} = \frac28 = \frac14 \).</li>
+    </ol>
+    <p>Answer: <b>C, \( \delta \ge \tfrac14 \)</b>.</p>
+    <p class="why">If you use \(d = 7\) (moving only to M), you get \(1/7\), which is option A. But the cheater picks the <b>best</b> deviation, which is B.</p>
+  </div>
+</div>
+</section>
+
+<!-- ================= TOPIC 4 ================= -->
+<section class="fam fam4">
+<h2 id="f4"><span class="num">4</span>Evolutionarily stable strategy (ESS)</h2>
+<div class="big">
+  <p><b>The idea.</b> Think of a large population. People are paired at random and play a symmetric game. A strategy is <b>evolutionarily stable</b> if, once almost everyone uses it, a small group of "mutants" using a different strategy cannot do better. So the mutants die out.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main test</span>
+  <p>Write \(u(x, y)\) for my payoff when I play \(x\) and the other player plays \(y\). Strategy \(s\) is an ESS against another strategy \(t\) if:</p>
+  <div class="formula">\[ u(s,s) > u(t,s) \quad\text{or}\quad \big[\,u(s,s) = u(t,s) \ \text{and}\ u(s,t) > u(t,t)\,\big] \]</div>
+  <ol class="recipe">
+    <li>First, \((s, s)\) must be a Nash equilibrium. If \(u(t,s) > u(s,s)\), then \(s\) is not an ESS.</li>
+    <li>If \(u(s,s)\) is <b>strictly</b> bigger than \(u(t,s)\), then \(s\) is an ESS. Done.</li>
+    <li>If it is a tie, compare how each does against the mutant: \(s\) is an ESS only if \(u(s,t) > u(t,t)\).</li>
+  </ol>
+  <div class="note"><b>Mini example:</b> Prisoner's Dilemma with (C,C) = 3, (C,D) = 0, (D,C) = 5, (D,D) = 1 (my payoff). <br>
+    Defect: \(u(D,D) = 1 > u(C,D) = 0\), so Defect is an ESS. <br>
+    Cooperate: \(u(C,C) = 3 &lt u(D,C) = 5\), so a defecting mutant does better. Cooperate is not an ESS.</div>
+  <div class="trap"><b>Trap:</b> An NE is a <b>pair</b> like (Slow, Slow). An ESS is a <b>single strategy</b> like Slow. In a coordination game, both diagonal strategies can be ESS. An off-diagonal pair like (Slow, Fast) is an NE only if both players are happy there, so always check it.</div>
+</div>
+
+<div class="passage" data-p="p25a p25b">
+  <span class="lbl">2025 T2 Q131 to Q132 · 2025 T3 Q322 to Q323 · Data (same game in both)</span>
+  <p>Consider the following game matrix:</p>
+  <table class="pm"><tr><th class="corner"></th><th>P2: Slow</th><th>P2: Fast</th></tr>
+    <tr><th>P1: Slow</th><td>6, 6</td><td>0, 2</td></tr>
+    <tr><th>P1: Fast</th><td>2, 0</td><td>1, 1</td></tr></table>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q131</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Choose the correct alternative(s)</p>
+  <ol class="opts"><li class="ok">(Slow, Slow) is an NE</li><li>(Slow, Fast) is an NE</li><li>Both (Slow, Slow) is an NE &amp (Slow, Fast) is an NE</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>(Slow, Slow): each gets 6. Switching to Fast gives only 2. Nobody wants to move, so it is an NE.</li>
+      <li>(Slow, Fast): player 1 gets 0. Switching to Fast gives her 1. She wants to move, so it is not an NE.</li>
+    </ol>
+    <p>Answer: <b>A</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q132</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>ESS in this game is (are)</p>
+  <ol class="opts"><li>Slow</li><li>Fast</li><li class="ok">Both Slow &amp Fast</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Slow: \(u(\text{Slow},\text{Slow}) = 6 > u(\text{Fast},\text{Slow}) = 2\). Strict, so Slow is an ESS.</li>
+      <li>Fast: \(u(\text{Fast},\text{Fast}) = 1 > u(\text{Slow},\text{Fast}) = 0\). Strict, so Fast is an ESS.</li>
+    </ol>
+    <p>Answer: <b>C, both</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q322</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Choose the correct alternative</p>
+  <ol class="opts"><li class="ok">(Slow, Slow) is an NE</li><li>(Slow, Fast) is an NE</li><li>Both (Slow, Slow) is an NE &amp (Slow, Fast) is an NE</li><li>None of these</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Same game as 2025 T2 Q131. (Slow, Slow) is an NE. (Slow, Fast) is not, because player 1 would move from 0 to 1 by playing Fast. Answer: <b>A</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q323</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>ESS in this game is</p>
+  <ol class="opts"><li>Slow</li><li>Fast</li><li class="ok">Both Slow &amp Fast</li><li>None of these</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Same as 2025 T2 Q132. \(6 > 2\) makes Slow an ESS, and \(1 > 0\) makes Fast an ESS. Answer: <b>C</b>.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T2 · Q18 to Q19 · Data</span>
+  <p>Consider the following game matrix:</p>
+  <table class="pm"><tr><th class="corner"></th><th>P2: Slow</th><th>P2: Fast</th></tr>
+    <tr><th>P1: Slow</th><td>4, 4</td><td>2, 1</td></tr>
+    <tr><th>P1: Fast</th><td>1, 2</td><td>5, 5</td></tr></table>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q18</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Choose the correct alternative</p>
+  <ol class="opts"><li class="ok">(Slow, Slow) is an NE</li><li>(Slow, Fast) is an NE</li><li>Both</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>(Slow, Slow): each gets 4. Switching to Fast gives 1. So it is an NE.</li>
+      <li>(Slow, Fast): player 1 gets 2. Switching to Fast gives 5. So it is not an NE.</li>
+    </ol>
+    <p>Answer: <b>A</b>.</p>
+    <p class="why">(Fast, Fast) is also an NE here, but it is not one of the options. "Both" means both statements A and B, and B is false.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q19</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>ESS in this game is</p>
+  <ol class="opts"><li>Slow</li><li>Fast</li><li class="ok">Both</li><li>None</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Slow: \(u(\text{Slow},\text{Slow}) = 4 > u(\text{Fast},\text{Slow}) = 1\). ESS.</li>
+      <li>Fast: \(u(\text{Fast},\text{Fast}) = 5 > u(\text{Slow},\text{Fast}) = 2\). ESS.</li>
+    </ol>
+    <p>Answer: <b>C, both</b>.</p>
+  </div>
+</div>
+</section>
+
+<!-- ================= TOPIC 5 ================= -->
+<section class="fam fam5">
+<h2 id="f5"><span class="num">5</span>Information cascades (urn example)</h2>
+<div class="big">
+  <p><b>The idea.</b> An urn is either <b>blue-majority</b> or <b>red-majority</b>, each with chance 1/2. Students come one by one. Each draws one ball in private, puts it back, and announces a guess aloud. Each student uses Bayes' rule on everything she knows.</p>
+  <p>If the first two students guess the same colour, the third student's single ball cannot outweigh them. So she copies them, even if her ball says the opposite. Everyone after her copies too. This is an <b>information cascade</b>. It can be wrong, and it can break easily if public information arrives.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula (Bayes' rule)</span>
+  <div class="formula">\[ P(R \mid \text{seq}) = \frac{P(\text{seq} \mid R)\,P(R)}{P(\text{seq} \mid R)\,P(R) + P(\text{seq} \mid B)\,P(B)} \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(R\), \(B\)</td><td>The urn is red-majority, or blue-majority</td></tr>
+    <tr><td>\(P(R) = P(B)\)</td><td>Prior chance of each urn, here 1/2</td></tr>
+    <tr><td>\(P(\text{seq} \mid R)\)</td><td>Chance of seeing these balls if the urn is red-majority</td></tr>
+    <tr><td>\(q\)</td><td>Majority share, for example 4 of 6 means \(q = 2/3\)</td></tr>
+  </table></div>
+  <ul class="recipe">
+    <li><b>One ball:</b> a red ball from the red-majority urn has chance \(q\). A blue ball from the red-majority urn has chance \(1 - q\).</li>
+    <li><b>A sequence:</b> balls are put back, so multiply the chance of each ball.</li>
+    <li><b>Total chance of a sequence:</b> \( \tfrac12 P(\text{seq} \mid B) + \tfrac12 P(\text{seq} \mid R) \).</li>
+    <li><b>Posterior:</b> since both priors are 1/2, they cancel: \( P(R \mid \text{seq}) = \frac{P(\text{seq} \mid R)}{P(\text{seq} \mid R) + P(\text{seq} \mid B)} \).</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> Urn has 4 red and 1 blue, or 4 blue and 1 red (\(q = 4/5\)). <br>
+    One red ball: \( P(R \mid \text{red}) = \frac{4/5}{4/5 + 1/5} = \frac45 \). <br>
+    Sequence (R, R, B): \( P(\text{seq} \mid R) = \frac45 \cdot \frac45 \cdot \frac15 = \frac{16}{125} \) and \( P(\text{seq} \mid B) = \frac15 \cdot \frac15 \cdot \frac45 = \frac{4}{125} \). <br>
+    Total \( = \tfrac12\left(\frac{16}{125} + \frac{4}{125}\right) = \frac{10}{125} = \frac{2}{25} \). Posterior \( = \frac{16}{16 + 4} = \frac45 \).</div>
+  <div class="trap"><b>Shortcut:</b> Only the <b>net count</b> matters. In (R, R, B), one R and the B cancel, so the posterior is the same as for a single R. Use this to check your answer in seconds.</div>
+  <div class="trap"><b>Trap:</b> "Chance the ball is blue, given a red-majority urn" is just the minority share (for example 2 of 6 = 1/3). Do not use Bayes' rule there. Also, "total probability" must include the \( \tfrac12 \) for each urn.</div>
+</div>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T2 · Q133 to Q138 · Data</span>
+  <p>Consider the example of cascade discussed in the lecture but with a modification that now the urn contains either 4 blue balls and 2 red balls or 4 red balls and 2 blue balls with equal probability. That simply means that the urn is equally likely to be a blue-majority urn or a red-majority urn. We assume everyone hears what the previous individuals report and gets their own private signal by randomly drawing one ball from the urn.</p>
+  <p class="qs">Here \(q = 4/6 = 2/3\).</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q133</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Suppose one ball is picked from the red majority urn. What is the probability that the ball is blue?</p>
+  <ol class="opts"><li class="ok">1/3</li><li>3/4</li><li>1/4</li><li>2/3</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>The red-majority urn has 2 blue out of 6. \(2/6 = 1/3\). Answer: <b>A</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q134</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>What is the probability that the urn is majority-red if the first student draws a blue ball?</p>
+  <ol class="opts"><li>1/5</li><li>4/5</li><li>2/3</li><li class="ok">1/3</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( P(\text{blue} \mid R) = 1/3 \) and \( P(\text{blue} \mid B) = 2/3 \).</li>
+    <li>\( P(R \mid \text{blue}) = \frac{1/3}{1/3 + 2/3} = \frac13 \).</li></ol>
+    <p>Answer: <b>D, 1/3</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q135</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Now suppose the first three students draw the ball in the sequence (Blue, Blue, Red). What is the probability of getting this sequence if the urn is a blue-majority urn?</p>
+  <ol class="opts"><li>5/27</li><li class="ok">4/27</li><li>16/125</li><li>9/125</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac23 \times \frac23 \times \frac13 = \frac{4}{27} \). Answer: <b>B</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q136</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Blue, Blue, Red), what is the probability of getting this sequence if the urn is a red-majority urn?</p>
+  <ol class="opts"><li class="ok">2/27</li><li>5/27</li><li>5/216</li><li>7/216</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac13 \times \frac13 \times \frac23 = \frac{2}{27} \). Answer: <b>A</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q137</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Blue, Blue, Red), what is the total probability of getting this sequence?</p>
+  <ol class="opts"><li>1/25</li><li>2/25</li><li class="ok">1/9</li><li>2/9</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \tfrac12 \times \frac{4}{27} + \tfrac12 \times \frac{2}{27} = \frac{3}{27} = \frac19 \). Answer: <b>C</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q138</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>For the same sequence (Blue, Blue, Red), what is the probability of the urn being red-majority in this scenario?</p>
+  <ol class="opts"><li>2/3</li><li>1/25</li><li>4/25</li><li class="ok">1/3</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>\( P(R \mid \text{seq}) = \frac{\tfrac12 \times 2/27}{1/9} = \frac{1/27}{3/27} = \frac13 \). Answer: <b>D</b>.</p>
+    <p class="why">Shortcut: net one blue, so the answer is the same as Q134, 1/3.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · Q315 to Q321 · Data</span>
+  <p>Consider the example of cascade discussed in the lecture but with a modification that now the urn contains either 3 blue balls and 1 red ball or 3 red balls and 1 blue ball with equal probability. That simply means that the urn is equally likely to be a blue-majority urn or a red-majority urn. We assume everyone hears what the previous individuals report and gets their own private signal by randomly drawing one ball from the urn.</p>
+  <p class="qs">Here \(q = 3/4\).</p>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q315</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Suppose one ball is picked from the red majority urn. What is the probability that the ball is blue?</p>
+  <ol class="opts"><li class="ok">1/4</li><li>3/4</li><li>1/5</li><li>3/5</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>1 blue out of 4. Answer: <b>A, 1/4</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q316</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>What is the probability that the urn is red-majority if the first student draws a red ball?</p>
+  <ol class="opts"><li>2/5</li><li>3/5</li><li class="ok">3/4</li><li>1/4</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac{3/4}{3/4 + 1/4} = \frac34 \). Answer: <b>C</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q317</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Should the first student guess the urn to be blue majority (in continuation to the previous question)?</p>
+  <ol class="opts"><li>Yes</li><li class="ok">No</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>After a red ball, red-majority has chance 3/4, which is more than 1/2. So she should guess red, not blue. Answer: <b>B, No</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q318</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Now suppose the first three students draw the ball in the sequence (Red, Red, Blue). What is the probability of getting this sequence if the urn is a blue-majority urn?</p>
+  <ol class="opts"><li class="ok">3/64</li><li>9/64</li><li>3/16</li><li>9/16</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac14 \times \frac14 \times \frac34 = \frac{3}{64} \). Answer: <b>A</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q319</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Red, Red, Blue), what is the probability of getting this sequence if the urn is a red-majority urn?</p>
+  <ol class="opts"><li>3/64</li><li class="ok">9/64</li><li>3/16</li><li>9/16</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac34 \times \frac34 \times \frac14 = \frac{9}{64} \). Answer: <b>B</b>.</p></div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q320</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Red, Red, Blue), what is the total probability of getting this sequence?</p>
+  <ol class="opts"><li>3/16</li><li>9/32</li><li>9/16</li><li class="ok">3/32</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \tfrac12 \times \frac{3}{64} + \tfrac12 \times \frac{9}{64} = \frac{12}{128} = \frac{3}{32} \). Answer: <b>D</b>.</p>
+  <p class="why">3/16 is what you get if you forget the \( \tfrac12 \).</p></div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q321</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Red, Red, Blue), what is the probability of the urn being red-majority in this scenario?</p>
+  <ol class="opts"><li>3/16</li><li>1/4</li><li>3/64</li><li class="ok">3/4</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac{9/64}{9/64 + 3/64} = \frac{9}{12} = \frac34 \). Answer: <b>D</b>.</p>
+  <p class="why">Shortcut: net one red, same as Q316.</p></div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T2 · Q24 to Q29 · Data</span>
+  <p>Consider the example of cascade discussed in the lecture but with a modification that now the urn contains either 4 blue balls and 2 red balls or 4 red balls and 2 blue balls with equal probability. That simply means that the urn is equally likely to be a blue-majority urn or a red-majority urn. We assume everyone hears what the previous individuals report and gets their own private signal by randomly drawing one ball from the urn.</p>
+  <p class="qs">Here \(q = 2/3\). The urn is the same as 2025 T2, but the sequence is (Red, Red, Blue).</p>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q24</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Suppose one ball is picked from the red majority urn. What is the probability that the ball is blue?</p>
+  <ol class="opts"><li class="ok">1/3</li><li>1/4</li><li>1/2</li><li>2/3</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>2 blue out of 6 \( = 1/3 \). Answer: <b>A</b>.</p></div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q25</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>What is the probability that the urn is red majority if the first student draws a red ball?</p>
+  <ol class="opts"><li>2/4</li><li>1/3</li><li class="ok">2/3</li><li>1/4</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac{2/3}{2/3 + 1/3} = \frac23 \). Answer: <b>C</b>.</p></div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q26</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>Now suppose the first three students draw the ball in the sequence (Red, Red, Blue). What is the probability of getting this sequence if the urn is a blue majority urn?</p>
+  <ol class="opts"><li class="ok">2/27</li><li>4/27</li><li>1/27</li><li>6/27</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac13 \times \frac13 \times \frac23 = \frac{2}{27} \). Answer: <b>A</b>.</p></div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q27</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Red, Red, Blue), what is the probability of getting this sequence if the urn is a red majority urn?</p>
+  <ol class="opts"><li>1/27</li><li class="ok">4/27</li><li>6/27</li><li>2/27</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac23 \times \frac23 \times \frac13 = \frac{4}{27} \). Answer: <b>B</b>.</p></div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q28</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 2 marks</span></div>
+  <p>For the same sequence (Red, Red, Blue), what is the total probability of getting this sequence?</p>
+  <ol class="opts"><li>1/27</li><li class="ok">1/9</li><li>4/27</li><li>4/9</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \tfrac12 \times \frac{2}{27} + \tfrac12 \times \frac{4}{27} = \frac{3}{27} = \frac19 \). Answer: <b>B</b>.</p></div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q29</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 1 mark</span></div>
+  <p>For the same sequence (Red, Red, Blue), what is the probability of the urn being red majority in this scenario?</p>
+  <ol class="opts"><li>3/6</li><li>1/3</li><li class="ok">2/3</li><li>1/6</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span><p>\( \frac{4/27}{4/27 + 2/27} = \frac46 = \frac23 \). Answer: <b>C</b>.</p>
+  <p class="why">Shortcut: net one red, same as Q25.</p></div>
+</div>
+</section>
+
+<!-- ================= TOPIC 6 ================= -->
+<section class="fam fam6">
+<h2 id="f6"><span class="num">6</span>Stable matching (Gale-Shapley)</h2>
+<div class="big">
+  <p><b>The idea.</b> There are two groups, called men and women in the lecture. Each person ranks everyone in the other group. A matching is <b>stable</b> if there is no <b>blocking pair</b>, that is, no man and woman who are not paired together but both prefer each other to their current partners.</p>
+</div>
+<div class="card">
+  <span class="lbl">Gale-Shapley, men propose</span>
+  <ol class="recipe">
+    <li>Every free man proposes to the highest woman on his list who has not yet rejected him.</li>
+    <li>Each woman looks at all the men proposing to her, plus the man she is already holding. She keeps the best one "on hold" and rejects the rest.</li>
+    <li>Rejected men are free again. Repeat until no free man has anyone left to propose to.</li>
+    <li>The final holds are the matching. It is always stable. It is the best stable matching for the men and the worst stable one for the women.</li>
+  </ol>
+  <p><b>How to read the tables in these papers:</b></p>
+  <ul class="recipe">
+    <li><b>Women's table:</b> each <b>column</b> is one woman. The number in row a is her rank for man a (1 = first choice).</li>
+    <li><b>Men's table:</b> each <b>row</b> is one man. The number under column A is his rank for woman A.</li>
+    <li>First write every person's list in order. Then run the rounds. This avoids silly mistakes.</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> Men: a likes A then B. b likes A then B. Women: A likes b then a. B likes a then b. <br>
+    Round 1: a and b both propose to A. A keeps b, rejects a. <br>
+    Round 2: a proposes to B. B holds a. <br>
+    Result: A with b, B with a.</div>
+  <div class="trap"><b>Trap:</b> A woman who is holding a man can still drop him later when a better man proposes. Also, if there are more women than men, some women stay single. Then the answer is "None".</div>
+</div>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T2 · Q139 to Q143 · Data</span>
+  <p>Given the following preference structure, find a stable matching system using the Gale-Shapley algorithm when the men propose.</p>
+  <div class="mats">
+    <figure><figcaption>Women: A, B, C, D, E (read down each column)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+      <tr><th>a</th><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td></tr>
+      <tr><th>b</th><td>3</td><td>3</td><td>2</td><td>1</td><td>2</td></tr>
+      <tr><th>c</th><td>2</td><td>1</td><td>3</td><td>3</td><td>3</td></tr></table></figure>
+    <figure><figcaption>Men: a, b, c (read across each row)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+      <tr><th>a</th><td>5</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+      <tr><th>b</th><td>4</td><td>1</td><td>2</td><td>5</td><td>3</td></tr>
+      <tr><th>c</th><td>5</td><td>4</td><td>1</td><td>3</td><td>2</td></tr></table></figure>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q139 to Q143</span><span class="paper p25a">2025 T2</span><span class="tag">MCQ · 1 mark each</span></div>
+  <p>Ms. A, B, C, D and E will each be paired with whom? (Options in the paper were a, b, c, None.) Type a man's letter, or "none".</p>
+  <div class="nat">
+    <label>A: <input type="text" data-ans="none" aria-label="A paired with"></label>
+    <label>B: <input type="text" data-ans="a" aria-label="B paired with"></label>
+    <label>C: <input type="text" data-ans="b" aria-label="C paired with"></label>
+    <label>D: <input type="text" data-ans="none" aria-label="D paired with"></label>
+    <label>E: <input type="text" data-ans="c" aria-label="E paired with"></label>
+  </div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p class="prefs">Men: a: B, C, D, E, A · b: B, C, E, A, D · c: C, E, D, B, A<br>Women: A: a, c, b · B: c, a, b · C: a, b, c · D: b, a, c · E: a, b, c</p>
+    <div class="tbl"><table class="rounds">
+      <tr><th>Round</th><th>Proposals</th><th>Result</th></tr>
+      <tr><td>1</td><td>a to B, b to B, c to C</td><td>B prefers a to b, holds a, rejects b. C holds c.</td></tr>
+      <tr><td>2</td><td>b to C</td><td>C prefers b to c, holds b, rejects c.</td></tr>
+      <tr><td>3</td><td>c to E</td><td>E holds c. No free man left.</td></tr>
+    </table></div>
+    <p class="ansline">Answer: A with None, B with a, C with b, D with None, E with c.</p>
+    <p class="why">There are 5 women and only 3 men, so 2 women must stay single.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · Q324 to Q327 · Data</span>
+  <p>Find a stable matching system for the following preference structure using the Gale-Shapley algorithm, when the men propose to the women. (In the exam the answer was case sensitive: type small letters.)</p>
+  <div class="mats">
+    <figure><figcaption>Women: A, B, C, D (read down each column)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+      <tr><th>a</th><td>1</td><td>2</td><td>4</td><td>2</td></tr>
+      <tr><th>b</th><td>2</td><td>4</td><td>2</td><td>1</td></tr>
+      <tr><th>c</th><td>3</td><td>1</td><td>1</td><td>3</td></tr>
+      <tr><th>d</th><td>4</td><td>3</td><td>3</td><td>4</td></tr></table></figure>
+    <figure><figcaption>Men: a, b, c, d (read across each row)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+      <tr><th>a</th><td>4</td><td>2</td><td>1</td><td>3</td></tr>
+      <tr><th>b</th><td>2</td><td>1</td><td>3</td><td>4</td></tr>
+      <tr><th>c</th><td>3</td><td>1</td><td>4</td><td>2</td></tr>
+      <tr><th>d</th><td>2</td><td>4</td><td>1</td><td>3</td></tr></table></figure>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q324 to Q327</span><span class="paper p25b">2025 T3</span><span class="tag">Fill-in · 1 mark each</span></div>
+  <p>A will be matched with ___, B with ___, C with ___, D with ___.</p>
+  <div class="nat">
+    <label>A: <input type="text" data-ans="b" aria-label="A matched with"></label>
+    <label>B: <input type="text" data-ans="c" aria-label="B matched with"></label>
+    <label>C: <input type="text" data-ans="d" aria-label="C matched with"></label>
+    <label>D: <input type="text" data-ans="a" aria-label="D matched with"></label>
+  </div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p class="prefs">Men: a: C, B, D, A · b: B, A, C, D · c: B, D, A, C · d: C, A, D, B<br>Women: A: a, b, c, d · B: c, a, d, b · C: c, b, d, a · D: b, a, c, d</p>
+    <div class="tbl"><table class="rounds">
+      <tr><th>Round</th><th>Proposals</th><th>Result</th></tr>
+      <tr><td>1</td><td>a to C, b to B, c to B, d to C</td><td>B holds c, rejects b. C prefers d to a, holds d, rejects a.</td></tr>
+      <tr><td>2</td><td>a to B, b to A</td><td>B still prefers c, rejects a. A holds b.</td></tr>
+      <tr><td>3</td><td>a to D</td><td>D holds a. Everyone is matched.</td></tr>
+    </table></div>
+    <p class="ansline">Answer: A with b, B with c, C with d, D with a.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T2 · Q20 to Q23 · Data</span>
+  <p>Given the following preference structure, find a stable matching system using the Gale-Shapley algorithm when the men propose.</p>
+  <div class="mats">
+    <figure><figcaption>Women: A, B, C, D (read down each column)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+      <tr><th>a</th><td>2</td><td>2</td><td>4</td><td>1</td></tr>
+      <tr><th>b</th><td>4</td><td>1</td><td>2</td><td>2</td></tr>
+      <tr><th>c</th><td>1</td><td>3</td><td>1</td><td>4</td></tr>
+      <tr><th>d</th><td>3</td><td>4</td><td>3</td><td>3</td></tr></table></figure>
+    <figure><figcaption>Men: a, b, c, d (read across each row)</figcaption>
+      <table class="pm"><tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+      <tr><th>a</th><td>3</td><td>1</td><td>4</td><td>2</td></tr>
+      <tr><th>b</th><td>1</td><td>3</td><td>2</td><td>4</td></tr>
+      <tr><th>c</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+      <tr><th>d</th><td>2</td><td>4</td><td>1</td><td>3</td></tr></table></figure>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q20 to Q23</span><span class="paper p26">2026 T2</span><span class="tag">MCQ · 0.5 marks each</span></div>
+  <p>Ms. A, B, C and D will each be paired with whom? (In the paper each was an MCQ with options a, b, c, d.) Type a man's letter.</p>
+  <div class="nat">
+    <label>A: <input type="text" data-ans="c" aria-label="A paired with"></label>
+    <label>B: <input type="text" data-ans="a" aria-label="B paired with"></label>
+    <label>C: <input type="text" data-ans="b" aria-label="C paired with"></label>
+    <label>D: <input type="text" data-ans="d" aria-label="D paired with"></label>
+  </div>
+  <button class="check" type="button">Check</button>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p class="prefs">Men: a: B, D, A, C · b: A, C, B, D · c: A, B, C, D · d: C, A, D, B<br>Women: A: c, a, d, b · B: b, a, c, d · C: c, b, d, a · D: a, b, d, c</p>
+    <div class="tbl"><table class="rounds">
+      <tr><th>Round</th><th>Proposals</th><th>Result</th></tr>
+      <tr><td>1</td><td>a to B, b to A, c to A, d to C</td><td>A prefers c, rejects b. B holds a. C holds d.</td></tr>
+      <tr><td>2</td><td>b to C</td><td>C prefers b to d, holds b, rejects d.</td></tr>
+      <tr><td>3</td><td>d to A</td><td>A still prefers c, rejects d.</td></tr>
+      <tr><td>4</td><td>d to D</td><td>D holds d. Everyone is matched.</td></tr>
+    </table></div>
+    <p class="ansline">Answer: A with c, B with a, C with b, D with d.</p>
+    <p class="why">D ends up with her third choice d, even though she ranked a first. Men-proposing favours the men.</p>
+  </div>
+</div>
+</section>
+</div><!-- /wrap -->
+
+<script>
+(function(){
+  var body=document.body, pbtn=document.getElementById('practiceBtn'), score=document.getElementById('score');
+  var tried=0, right=0;
+  function showScore(){ score.hidden=!body.classList.contains('practice'); score.innerHTML='<b>'+right+'</b> / '+tried+' right'; }
+  function setReveal(q,on){ var b=q.querySelector('.reveal'); if(b) b.textContent=on?'Hide answer':'Show answer'; }
+  function resetQ(q){
+    q.classList.remove('shown'); delete q.dataset.tried;
+    q.querySelectorAll('.picked-bad').forEach(function(li){li.classList.remove('picked-bad');});
+    q.querySelectorAll('.nat input').forEach(function(i){ i.value=''; i.classList.remove('good','bad'); });
+    q.querySelectorAll('.natmsg').forEach(function(m){ m.remove(); });
+    setReveal(q,false);
+  }
+  /* Typed answers: numbers and fractions compare by value, letters compare without case. */
+  function parseVal(s){
+    s=String(s).trim().toLowerCase().replace(/\s+/g,'');
+    if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){ var p=s.split('/'); return parseFloat(p[0])/parseFloat(p[1]); }
+    if(/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+    return s;
+  }
+  function same(a,b){
+    var x=parseVal(a), y=parseVal(b);
+    if(typeof x==='number' && typeof y==='number') return Math.abs(x-y)<1e-6;
+    return x===y;
+  }
+  function checkQ(q){
+    var ins=q.querySelectorAll('.nat input'), all=true, empty=false;
+    ins.forEach(function(i){
+      if(i.value.trim()===''){ empty=true; all=false; i.classList.remove('good'); i.classList.add('bad'); return; }
+      var ok=same(i.value,i.dataset.ans);
+      i.classList.toggle('good',ok); i.classList.toggle('bad',!ok);
+      if(!ok) all=false;
+    });
+    var btn=q.querySelector('.check'), msg=q.querySelector('.natmsg');
+    if(!msg){ msg=document.createElement('span'); msg.className='natmsg'; btn.insertAdjacentElement('afterend',msg); }
+    msg.className='natmsg '+(all?'good':'bad');
+    msg.textContent=all?'All correct':(empty?'Fill every box':'Red boxes are wrong, try again');
+    if(empty && !all) return;
+    if(!q.dataset.tried){ q.dataset.tried='1'; tried++; if(all) right++; showScore(); }
+    if(all){ q.classList.add('shown'); setReveal(q,true); }
+  }
+  pbtn.addEventListener('click',function(){
+    var on=body.classList.toggle('practice');
+    pbtn.classList.toggle('on',on); pbtn.setAttribute('aria-pressed',on?'true':'false');
+    tried=0; right=0; document.querySelectorAll('.q').forEach(resetQ); showScore();
+  });
+  document.querySelectorAll('.reveal').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.closest('.q'); var s=q.classList.toggle('shown');
+      if(s && !q.dataset.tried){ q.dataset.tried='1'; tried++; showScore(); }
+      setReveal(q,s);
+    });
+  });
+  document.querySelectorAll('.check').forEach(function(b){
+    b.addEventListener('click',function(){ checkQ(b.closest('.q')); });
+  });
+  document.querySelectorAll('.nat input').forEach(function(i){
+    i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); checkQ(i.closest('.q')); } });
+  });
+  document.querySelectorAll('ol.opts li').forEach(function(li){
+    li.addEventListener('click',function(){
+      if(!body.classList.contains('practice')) return;
+      var q=li.closest('.q'); if(q.classList.contains('shown')) return;
+      var ok=li.classList.contains('ok');
+      if(!q.dataset.tried){ q.dataset.tried='1'; tried++; if(ok) right++; showScore(); }
+      if(ok){ q.classList.add('shown'); setReveal(q,true); }
+      else li.classList.add('picked-bad');
+    });
+  });
+  document.querySelectorAll('.pf').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var p=btn.getAttribute('data-p');
+      document.querySelectorAll('.pf').forEach(function(x){x.classList.toggle('on',x===btn);});
+      document.querySelectorAll('.q,.passage').forEach(function(q){
+        var ps=(q.getAttribute('data-p')||'').split(' ');
+        q.classList.toggle('hide', p!=='all' && ps.indexOf(p)<0);
+      });
+    });
+  });
+  var root=document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    root.setAttribute('data-theme',cur==='dark'?'light':'dark');
+  });
+  var links={}; document.querySelectorAll('nav.side a').forEach(function(a){links[a.dataset.t]=a;});
+  if('IntersectionObserver' in window){
+    var cur=null;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){
+        if(cur) cur.classList.remove('active'); cur=links[e.target.id]; if(cur) cur.classList.add('active');
+      }});
+    },{rootMargin:'0px 0px -75% 0px'});
+    document.querySelectorAll('h2[id],h3[id]').forEach(function(h){ if(links[h.id]) io.observe(h); });
+  }
+  window.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[
+        {left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+    }
+  });
+})();
+</script>
+</body>
+</html>
