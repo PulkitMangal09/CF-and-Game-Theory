@@ -1,0 +1,1859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CF Quiz 2 Formula Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column (~860px) + a fixed family index on wide screens.
+   Each of the 8 formula families owns a hue (--f1..--f8); everything inside a family
+   (formula boxes, sub-section codes, map rows) is tinted from it through --h. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#141a22; --muted:#5a6472; --line:#dde2e8; --chip:#eef1f4;
+  --accent:#2b59c3; --ok:#157a3f; --bad:#b42318; --tip:#9a5b00;
+  --f1:#0f766e; --f2:#1d4ed8; --f3:#6d28d9; --f4:#b45309; --f5:#be123c; --f6:#4d7c0f; --f7:#a21caf; --f8:#0369a1;
+  --h:var(--accent);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1217; --surface:#161b22; --ink:#e6e9ee; --muted:#9aa4b2; --line:#29313b; --chip:#1f262f;
+    --accent:#8fb0ff; --ok:#4ade80; --bad:#f87171; --tip:#fbbf24;
+    --f1:#5eead4; --f2:#93c5fd; --f3:#c4b5fd; --f4:#fcd34d; --f5:#fda4af; --f6:#bef264; --f7:#f0abfc; --f8:#7dd3fc;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --surface:#161b22; --ink:#e6e9ee; --muted:#9aa4b2; --line:#29313b; --chip:#1f262f;
+  --accent:#8fb0ff; --ok:#4ade80; --bad:#f87171; --tip:#fbbf24;
+  --f1:#5eead4; --f2:#93c5fd; --f3:#c4b5fd; --f4:#fcd34d; --f5:#fda4af; --f6:#bef264; --f7:#f0abfc; --f8:#7dd3fc;
+  color-scheme:dark;
+}
+.fam1{--h:var(--f1)} .fam2{--h:var(--f2)} .fam3{--h:var(--f3)} .fam4{--h:var(--f4)}
+.fam5{--h:var(--f5)} .fam6{--h:var(--f6)} .fam7{--h:var(--f7)} .fam8{--h:var(--f8)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding-block:28px 96px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+b,strong{font-weight:700}
+
+/* ---------- header ---------- */
+header.top{display:grid;gap:10px;padding-bottom:20px}
+.home{justify-self:start;font:600 .82rem/1 var(--body);color:var(--muted);text-decoration:none;padding:6px 0}
+.home:hover{color:var(--accent)}
+.kicker{margin:0;font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+header.top h1{margin:0;font:700 clamp(1.9rem,4.5vw,2.7rem)/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0;max-width:62ch;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;gap:2px}
+.facts dt{font:600 .7rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font:600 1rem/1.3 var(--body);font-variant-numeric:tabular-nums}
+
+/* ---------- toolbar ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;margin:0 -8px;padding:10px 8px;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:600 .85rem/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--muted)}
+#practiceBtn{display:inline-flex;align-items:center;gap:8px}
+#practiceBtn::before{content:"";width:26px;height:15px;border-radius:999px;background:var(--line);
+  box-shadow:inset 0 0 0 2px var(--line);transition:background .15s}
+#practiceBtn.on{border-color:var(--accent);color:var(--accent)}
+#practiceBtn.on::before{background:var(--accent);box-shadow:inset -11px 0 0 2px var(--accent),inset 0 0 0 2px var(--accent),inset -11px 0 0 4px var(--surface)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 11px;color:var(--muted)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.score{font:600 .8rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.score b{color:var(--ok)}
+.bar .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+#themeBtn{padding:8px 10px}
+.hint{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+
+/* ---------- side index (wide screens) ---------- */
+nav.side{display:none}
+@media (min-width:1280px){
+  nav.side{display:block;position:fixed;top:24px;left:max(16px, calc(50% - 440px - 252px));width:224px;
+    max-height:calc(100vh - 48px);overflow:auto;font-size:.86rem;line-height:1.35}
+  nav.side .lbl2{font:600 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  nav.side a{display:block;padding:5px 10px;border-radius:8px;color:var(--muted);text-decoration:none;border-left:3px solid transparent}
+  nav.side a:hover{color:var(--ink);background:var(--chip)}
+  nav.side a.fam{color:var(--ink);font-weight:700;border-left-color:var(--h)}
+  nav.side a.sub{padding-left:22px;font-size:.82rem}
+  nav.side a.active{background:color-mix(in srgb, var(--h) 12%, transparent);color:var(--ink)}
+  nav.side .famgroup{margin-top:6px}
+}
+
+/* ---------- headings ---------- */
+h2,h3{text-wrap:balance;scroll-margin-top:80px}
+h2{margin:0;font:700 clamp(1.5rem,3.2vw,1.9rem)/1.15 var(--display);letter-spacing:-.015em}
+h2 .num{display:block;margin-bottom:8px;font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--h)}
+h2 .num::before{content:"Family "}
+section.fam{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+section.fam > h2{margin-bottom:14px}
+h2#map{margin-top:56px;margin-bottom:6px}
+h3{margin:44px 0 10px;font:700 1.22rem/1.25 var(--display);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3 .num{flex:none;font:700 .78rem/1 var(--mono);padding:5px 8px;border-radius:6px;
+  background:color-mix(in srgb, var(--h) 14%, var(--surface));color:var(--h)}
+h4{margin:28px 0 8px;font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- prose blocks ---------- */
+p{margin:8px 0}
+.big{margin:0 0 14px;max-width:68ch}
+.big p{margin:6px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;overflow-x:auto}
+.lbl{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.formula{background:color-mix(in srgb, var(--h) 7%, var(--surface));border:1px solid color-mix(in srgb, var(--h) 24%, var(--line));
+  border-radius:12px;padding:4px 16px;margin:10px 0;overflow-x:auto}
+.card > .lbl + .formula{font-size:1.18em;margin-top:8px}
+.formula .katex-display{margin:.7em 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.06em}
+.qs{color:var(--muted);font-size:.9rem}
+.note,.trap{padding:10px 14px;border-radius:10px;margin:12px 0;font-size:.95rem}
+.note{background:color-mix(in srgb, var(--h) 8%, var(--surface));border:1px solid color-mix(in srgb, var(--h) 20%, var(--line))}
+.trap{background:color-mix(in srgb, var(--tip) 9%, var(--surface));border:1px solid color-mix(in srgb, var(--tip) 28%, var(--line))}
+.trap b:first-child{color:var(--tip)}
+.recipe{margin:8px 0;padding-left:20px;display:grid;gap:6px}
+.recipe li::marker{color:var(--h)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.sym td:first-child{white-space:nowrap;width:1%;color:var(--h);font-weight:700}
+.map td{vertical-align:middle}
+.map td.f{white-space:nowrap}
+.map td:last-child{font:500 .82rem/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.map tr.fam td{background:color-mix(in srgb, var(--h) 10%, var(--surface));font-weight:700;font-size:.92rem;color:var(--ink);
+  border-top:2px solid var(--h);font-family:var(--body)}
+.map tr.fam a{color:var(--h)}
+
+/* ---------- contents ---------- */
+.toc{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.toc>li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;min-width:0}
+.toc>li>a{display:block;font:700 1rem/1.3 var(--display);color:var(--ink);text-decoration:none;margin-bottom:4px}
+.toc>li>a:hover{color:var(--h)}
+.toc>li.fam1,.toc>li.fam2,.toc>li.fam3,.toc>li.fam4,.toc>li.fam5,.toc>li.fam6,.toc>li.fam7,.toc>li.fam8{border-top:3px solid var(--h)}
+.toc ul{list-style:none;padding:0;margin:0;color:var(--muted)}
+.toc ul a{color:var(--muted);text-decoration:none}
+.toc ul a:hover{color:var(--h);text-decoration:underline}
+
+/* ---------- question cards ---------- */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin:14px 0;overflow-x:auto}
+.qhead{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qn{font:700 .9rem/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.paper{font:600 .72rem/1 var(--mono);padding:4px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.tag{font:500 .72rem/1 var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.q > p{max-width:72ch}
+.q table.data{width:auto;margin:8px 0}
+.q table.data td,.q table.data th{border:1px solid var(--line);padding:5px 12px}
+
+ol.opts{list-style:none;counter-reset:opt;margin:12px 0 4px;padding:0;display:grid;gap:6px}
+ol.opts li{counter-increment:opt;display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);line-height:1.45;transition:border-color .15s,background .15s}
+ol.opts li::before{content:counter(opt, upper-alpha);flex:none;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font:700 .78rem/1 var(--mono);background:var(--chip);color:var(--muted)}
+ol.opts li.ok{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));background:color-mix(in srgb, var(--ok) 9%, var(--surface));font-weight:700}
+ol.opts li.ok::before{background:var(--ok);color:var(--surface)}
+ol.opts li.ok::after{content:"Correct";margin-left:auto;flex:none;font:700 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+
+.sol{margin-top:12px;padding:12px 16px;border-radius:12px;font-size:.97rem;overflow-x:auto;
+  background:color-mix(in srgb, var(--ok) 5%, var(--surface));border:1px solid color-mix(in srgb, var(--ok) 22%, var(--line))}
+.sol > .lbl{color:var(--ok);margin-bottom:2px}
+.sol ol{margin:6px 0;padding-left:0;list-style:none;counter-reset:st;display:grid;gap:4px}
+.sol ol li{counter-increment:st;position:relative;padding-left:26px}
+.sol ol li::before{content:counter(st);position:absolute;left:0;top:.45em;font:700 .74rem/1 var(--mono);color:var(--ok);width:16px;text-align:right}
+.sol .why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:.92rem}
+.sol .why::before{content:"Tip";margin-right:8px;font:700 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tip)}
+
+.reveal{display:none;margin-top:12px;border-radius:8px}
+body.practice ol.opts li{cursor:pointer}
+body.practice ol.opts li:hover{border-color:var(--muted)}
+body.practice ol.opts li.ok{border-color:var(--line);background:var(--surface);font-weight:inherit}
+body.practice ol.opts li.ok::before{background:var(--chip);color:var(--muted)}
+body.practice ol.opts li.ok::after{content:none}
+body.practice ol.opts li.picked-bad{border-color:color-mix(in srgb, var(--bad) 55%, var(--line));background:color-mix(in srgb, var(--bad) 8%, var(--surface))}
+body.practice ol.opts li.picked-bad::before{background:var(--bad);color:var(--surface)}
+body.practice ol.opts li.picked-bad::after{content:"Not this";margin-left:auto;flex:none;font:700 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+body.practice .sol{display:none}
+body.practice .reveal{display:inline-block}
+body.practice .q.shown ol.opts li.ok{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));background:color-mix(in srgb, var(--ok) 9%, var(--surface));font-weight:700}
+body.practice .q.shown ol.opts li.ok::before{background:var(--ok);color:var(--surface)}
+body.practice .q.shown ol.opts li.ok::after{content:"Correct"}
+body.practice .q.shown .sol{display:block}
+.q.hide{display:none}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .q{padding:14px 14px 16px}
+  .tag{margin-left:0}
+  .bar .end{margin-left:0}
+  .map th{display:none}
+  .map tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}
+  .map td{display:block;border:0;padding:2px 6px}
+  .map tr.fam td{border-top:2px solid var(--h);padding:8px}
+  .map td.f{white-space:normal}
+  .map tr:not(.fam) td:last-child::before{content:"Questions: "}
+}
+
+/* ---------- shared data for a group of questions ---------- */
+.passage{margin:22px 0 6px;padding:14px 18px;border-radius:14px;overflow-x:auto;
+  background:color-mix(in srgb, var(--h) 6%, var(--surface));border:1px dashed color-mix(in srgb, var(--h) 40%, var(--line))}
+.passage > .lbl{color:var(--h)}
+.passage p{margin:6px 0;max-width:72ch}
+.passage ul{margin:6px 0;padding-left:20px}
+.passage.hide{display:none}
+
+/* ---------- key words ---------- */
+.gloss td:first-child{font-weight:700;white-space:nowrap;width:1%}
+.gloss tr.grp td{background:var(--chip);font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:normal}
+@media (max-width:600px){ .gloss td:first-child{white-space:normal;width:auto} }
+</style>
+<body>
+<nav class="side" aria-label="Sections">
+<p class="lbl2">Families</p>
+<ol>
+<li><a href="#map" data-t="map">Formula map</a></li>
+<li><a href="#words" data-t="words">Key words</a></li>
+<li class="famgroup fam1"><a class="fam" href="#f1" data-t="f1">1 · Expected value &amp; risk</a></li>
+<li class="fam1"><a class="sub" href="#f1a" data-t="f1a">1A Fair price of a bet</a></li>
+<li class="fam1"><a class="sub" href="#f1b" data-t="f1b">1B Value today of a risky payoff</a></li>
+<li class="fam1"><a class="sub" href="#f1c" data-t="f1c">1C Standard deviation</a></li>
+<li class="famgroup fam2"><a class="fam" href="#f2" data-t="f2">2 · Expected utility</a></li>
+<li class="fam2"><a class="sub" href="#f2a" data-t="f2a">2A Risk attitude</a></li>
+<li class="fam2"><a class="sub" href="#f2b" data-t="f2b">2B Expected utility</a></li>
+<li class="fam2"><a class="sub" href="#f2c" data-t="f2c">2C Most you would pay for insurance</a></li>
+<li class="fam2"><a class="sub" href="#f2d" data-t="f2d">2D Best consumption point</a></li>
+<li class="famgroup fam3"><a class="fam" href="#f3" data-t="f3">3 · Debt, default &amp; leverage</a></li>
+<li class="fam3"><a class="sub" href="#f3a" data-t="f3a">3A Debt vs equity basics</a></li>
+<li class="fam3"><a class="sub" href="#f3b" data-t="f3b">3B Default premium</a></li>
+<li class="fam3"><a class="sub" href="#f3c" data-t="f3c">3C Promised rate &amp; equity payoff</a></li>
+<li class="fam3"><a class="sub" href="#f3d" data-t="f3d">3D Leverage ratio</a></li>
+<li class="famgroup fam4"><a class="fam" href="#f4" data-t="f4">4 · Mean-variance utility</a></li>
+<li class="famgroup fam5"><a class="fam" href="#f5" data-t="f5">5 · Two-asset portfolio</a></li>
+<li class="fam5"><a class="sub" href="#f5a" data-t="f5a">5A Portfolio return &amp; risk</a></li>
+<li class="fam5"><a class="sub" href="#f5b" data-t="f5b">5B Target return weights</a></li>
+<li class="fam5"><a class="sub" href="#f5c" data-t="f5c">5C Minimum variance (GMV)</a></li>
+<li class="fam5"><a class="sub" href="#f5d" data-t="f5d">5D Many assets &amp; zero risk</a></li>
+<li class="fam5"><a class="sub" href="#f5e" data-t="f5e">5E Feasible set &amp; efficient frontier</a></li>
+<li class="fam5"><a class="sub" href="#f5f" data-t="f5f">5F Full data sets</a></li>
+<li class="famgroup fam6"><a class="fam" href="#f6" data-t="f6">6 · Safe asset + risky asset (CAL)</a></li>
+<li class="fam6"><a class="sub" href="#f6a" data-t="f6a">6A Slope &amp; Sharpe ratio</a></li>
+<li class="fam6"><a class="sub" href="#f6b" data-t="f6b">6B Points on the CAL</a></li>
+<li class="fam6"><a class="sub" href="#f6c" data-t="f6c">6C Best weight in the risky asset</a></li>
+<li class="famgroup fam7"><a class="fam" href="#f7" data-t="f7">7 · Beta &amp; CAPM</a></li>
+<li class="fam7"><a class="sub" href="#f7a" data-t="f7a">7A Beta</a></li>
+<li class="fam7"><a class="sub" href="#f7b" data-t="f7b">7B CAPM</a></li>
+<li class="famgroup fam8"><a class="fam" href="#f8" data-t="f8">8 · Short selling</a></li>
+</ol>
+</nav>
+<div class="wrap">
+
+<header class="top">
+  <a class="home" href="../../">← All courses</a>
+  <p class="kicker">Corporate Finance · Quiz 2</p>
+  <h1>Formula Sheet</h1>
+</header>
+
+<div class="bar">
+  <button id="practiceBtn" type="button" aria-pressed="false">Practice</button>
+  <div class="seg" role="group" aria-label="Filter by paper">
+    <button class="pf on" data-p="all" type="button">All</button>
+    <button class="pf" data-p="p26" type="button">2026 T1</button>
+    <button class="pf" data-p="p25b" type="button">2025 T3</button>
+    <button class="pf" data-p="p25a" type="button">2025 T1</button>
+  </div>
+  <div class="end">
+    <span id="score" class="score" hidden></span>
+    <button id="themeBtn" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</div>
+
+<h4>Contents</h4>
+<ol class="toc">
+  <li><a href="#map">Formula map</a>
+    <ul><li><a href="#words">Key words</a></li></ul></li>
+  <li class="fam1"><a href="#f1">Family 1 · Expected value &amp; risk</a>
+    <ul><li><a href="#f1a">Fair price</a> · <a href="#f1b">Value today</a> · <a href="#f1c">Standard deviation</a></li></ul></li>
+  <li class="fam2"><a href="#f2">Family 2 · Expected utility</a>
+    <ul><li><a href="#f2a">Risk attitude</a> · <a href="#f2b">Expected utility</a> · <a href="#f2c">Insurance</a> · <a href="#f2d">Best consumption point</a></li></ul></li>
+  <li class="fam3"><a href="#f3">Family 3 · Debt, default &amp; leverage</a>
+    <ul><li><a href="#f3a">Debt vs equity</a> · <a href="#f3b">Default premium</a> · <a href="#f3c">Promised rate &amp; equity payoff</a> · <a href="#f3d">Leverage ratio</a></li></ul></li>
+  <li class="fam4"><a href="#f4">Family 4 · Mean-variance utility</a></li>
+  <li class="fam5"><a href="#f5">Family 5 · Two-asset portfolio</a>
+    <ul><li><a href="#f5a">Return &amp; risk</a> · <a href="#f5b">Target return</a> · <a href="#f5c">Minimum variance</a> · <a href="#f5d">Many assets</a> · <a href="#f5e">Efficient frontier</a> · <a href="#f5f">Full data sets</a></li></ul></li>
+  <li class="fam6"><a href="#f6">Family 6 · Safe asset + risky asset (CAL)</a>
+    <ul><li><a href="#f6a">Slope &amp; Sharpe ratio</a> · <a href="#f6b">Points on the CAL</a> · <a href="#f6c">Best weight</a></li></ul></li>
+  <li class="fam7"><a href="#f7">Family 7 · Beta &amp; CAPM</a>
+    <ul><li><a href="#f7a">Beta</a> · <a href="#f7b">CAPM</a></li></ul></li>
+  <li class="fam8"><a href="#f8">Family 8 · Short selling</a></li>
+</ol>
+
+<!-- ================= MAP ================= -->
+<h2 id="map">Formula map</h2>
+<div class="card tbl">
+<table class="map">
+<tr><th>Use it when the question asks…</th><th>Formula</th><th>Section</th></tr>
+
+<tr class="fam fam1"><td colspan="3"><a href="#f1">1 · Expected value &amp; risk</a> · main formula \( E[X] = p_1x_1 + p_2x_2 + \dots \)</td></tr>
+<tr><td>Fair price of a bet</td><td class="f">\( \text{Fair price} = E[X] \)</td><td><a href="#f1a">1A</a></td></tr>
+<tr><td>Value today of a risky future payoff</td><td class="f">\( PV = \frac{E[X]}{(1+r)^t} \)</td><td><a href="#f1b">1B</a></td></tr>
+<tr><td>Standard deviation of a return</td><td class="f">\( \sigma = \sqrt{\sum p\,(x - E[X])^2} \)</td><td><a href="#f1c">1C</a></td></tr>
+
+<tr class="fam fam2"><td colspan="3"><a href="#f2">2 · Expected utility</a> · main formula \( EU = \pi_1 u(c_1) + \pi_2 u(c_2) \)</td></tr>
+<tr><td>Risk averse, neutral or lover?</td><td class="f">curve bends down, straight line, bends up</td><td><a href="#f2a">2A</a></td></tr>
+<tr><td>Expected utility</td><td class="f">\( EU = \pi_1 u(c_1) + \pi_2 u(c_2) \)</td><td><a href="#f2b">2B</a></td></tr>
+<tr><td>Largest price for insurance</td><td class="f">\( u(\text{sure income}) = EU \)</td><td><a href="#f2c">2C</a></td></tr>
+<tr><td>Best consumption point</td><td class="f">budget line touches the indifference curve</td><td><a href="#f2d">2D</a></td></tr>
+
+<tr class="fam fam3"><td colspan="3"><a href="#f3">3 · Debt, default &amp; leverage</a> · main idea: the lender's <b>expected</b> money back \(=\) loan \(\times (1+r)\)</td></tr>
+<tr><td>Default premium</td><td class="f">\( 1+R = \frac{1+r_f}{p} \), premium \(= R - r_f\)</td><td><a href="#f3b">3B</a></td></tr>
+<tr><td>Promised rate on a project loan</td><td class="f">\( p_{good}X + p_{bad}V_{bad} = L(1+r) \)</td><td><a href="#f3c">3C</a></td></tr>
+<tr><td>Expected payoff to equity owner</td><td class="f">\( E[\text{project}] - L(1+r) \)</td><td><a href="#f3c">3C</a></td></tr>
+<tr><td>Leverage ratio</td><td class="f">\( \frac{\text{Assets}}{\text{Capital}} \), Assets \(=\) Liabilities \(+\) Capital</td><td><a href="#f3d">3D</a></td></tr>
+
+<tr class="fam fam4"><td colspan="3"><a href="#f4">4 · Mean-variance utility</a> · main formula \( U = \mu - \tfrac{1}{2}A\sigma^2 \)</td></tr>
+<tr><td>Which asset is preferred? / find A</td><td class="f">bigger \(U\) wins, indifferent means equal \(U\)</td><td><a href="#f4">4</a></td></tr>
+
+<tr class="fam fam5"><td colspan="3"><a href="#f5">5 · Two-asset portfolio</a> · main formulas \( r_p = w r_1 + (1-w) r_2 \) and \( \sigma_p^2 \)</td></tr>
+<tr><td>Portfolio expected return</td><td class="f">\( r_p = w_1 r_1 + w_2 r_2 \)</td><td><a href="#f5a">5A</a></td></tr>
+<tr><td>Portfolio variance / SD</td><td class="f">\( w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\sigma_{12} \)</td><td><a href="#f5a">5A</a></td></tr>
+<tr><td>Weights for a target return</td><td class="f">\( w_1 = \frac{\text{target} - r_2}{r_1 - r_2} \)</td><td><a href="#f5b">5B</a></td></tr>
+<tr><td>Minimum variance (GMV) weights</td><td class="f">\( w_1 = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}} \)</td><td><a href="#f5c">5C</a></td></tr>
+<tr><td>N equal, uncorrelated assets</td><td class="f">\( \sigma_p = \frac{\sigma}{\sqrt{N}} \)</td><td><a href="#f5d">5D</a></td></tr>
+<tr><td>Zero risk when \(\rho = -1\)</td><td class="f">\( w_1 = \frac{\sigma_2}{\sigma_1 + \sigma_2} \)</td><td><a href="#f5d">5D</a></td></tr>
+<tr><td>Feasible set, efficient frontier</td><td class="f">theory</td><td><a href="#f5e">5E</a></td></tr>
+
+<tr class="fam fam6"><td colspan="3"><a href="#f6">6 · Safe + risky (CAL)</a> · main formula \( r_p = r_f + \text{slope} \times \sigma_p \)</td></tr>
+<tr><td>Slope of CAL / Sharpe ratio</td><td class="f">\( \frac{r_R - r_f}{\sigma_R} \)</td><td><a href="#f6a">6A</a></td></tr>
+<tr><td>Return or SD of a mix</td><td class="f">\( r_p = r_f + w(r_R - r_f) \), \( \sigma_p = w\,\sigma_R \)</td><td><a href="#f6b">6B</a></td></tr>
+<tr><td>Best weight in the risky asset</td><td class="f">\( w^* = \frac{r_R - r_f}{A\,\sigma_R^2} \)</td><td><a href="#f6c">6C</a></td></tr>
+
+<tr class="fam fam7"><td colspan="3"><a href="#f7">7 · Beta &amp; CAPM</a> · main formula \( r_i = r_f + \beta_i (r_m - r_f) \)</td></tr>
+<tr><td>Beta from correlation</td><td class="f">\( \beta = \rho \times \frac{\sigma_i}{\sigma_m} \)</td><td><a href="#f7a">7A</a></td></tr>
+<tr><td>Expected return by CAPM</td><td class="f">\( r_i = r_f + \beta_i (r_m - r_f) \)</td><td><a href="#f7b">7B</a></td></tr>
+
+<tr class="fam fam8"><td colspan="3"><a href="#f8">8 · Short selling</a></td></tr>
+<tr><td>Profit from a short sale</td><td class="f">\( N \times (\text{sell price} - \text{buy-back price}) \)</td><td><a href="#f8">8</a></td></tr>
+</table>
+</div>
+
+<!-- ================= KEY WORDS ================= -->
+<h2 id="words" style="margin-top:56px;margin-bottom:6px">Key words</h2>
+<div class="card tbl">
+<table class="gloss">
+<tr class="grp"><td colspan="2">Risk and utility</td></tr>
+<tr><td>Probability (\(p\), \(\pi\))</td><td>The chance that something happens, written as a decimal. 25% = 0.25. All the chances add up to 1.</td></tr>
+<tr><td>Expected value</td><td>The average result if you could repeat the bet many times. Multiply each result by its chance and add.</td></tr>
+<tr><td>Variance (\(\sigma^2\))</td><td>How far the results spread out from the average, in squared units.</td></tr>
+<tr><td>Standard deviation (\(\sigma\))</td><td>The square root of variance. This is the usual measure of <b>risk</b>. Bigger \(\sigma\) means more risk.</td></tr>
+<tr><td>Fair price</td><td>The price at which a bet gives no gain and no loss on average. It equals the expected value.</td></tr>
+<tr><td>Utility (\(u\))</td><td>A score for how happy a person is with an amount of money.</td></tr>
+<tr><td>Expected utility</td><td>The average happiness score: each utility multiplied by its chance, then added.</td></tr>
+<tr><td>Risk averse</td><td>Does not like risk. Prefers a sure amount over a bet with the same average. Utility curve bends down, like \(\sqrt{x}\) or \(\ln x\).</td></tr>
+<tr><td>Risk neutral</td><td>Cares only about the average. Utility is a straight line, like \(u = x\).</td></tr>
+<tr><td>Risk lover</td><td>Likes risk. Utility curve bends up, like \(x^2\).</td></tr>
+<tr><td>Certainty equivalent</td><td>The sure amount that gives the same happiness as the risky situation.</td></tr>
+<tr><td>Coefficient of risk aversion (\(A\))</td><td>A number that shows how much a person dislikes risk. Bigger \(A\) means more dislike.</td></tr>
+<tr class="grp"><td colspan="2">Lending and banks</td></tr>
+<tr><td>Risk-free rate (\(r_f\))</td><td>The return on a perfectly safe asset, such as a government bond.</td></tr>
+<tr><td>Default</td><td>When a borrower does not pay back the full promised amount.</td></tr>
+<tr><td>Promised rate</td><td>The interest rate written in the loan contract. The lender gets it only if there is no default.</td></tr>
+<tr><td>Time premium</td><td>The part of the interest that pays for waiting. It equals the risk-free rate.</td></tr>
+<tr><td>Default premium</td><td>The extra interest asked because the borrower may not pay. Promised rate minus risk-free rate.</td></tr>
+<tr><td>Cost of capital</td><td>The return investors need on average for the money they put in. Use it to discount, and as the lender's required average return.</td></tr>
+<tr><td>Debt</td><td>Borrowed money. The lender is paid first and gets a fixed amount, but no ownership.</td></tr>
+<tr><td>Equity</td><td>The owner's own money. The owner gets whatever is left after the lender is paid.</td></tr>
+<tr><td>Assets</td><td>Everything the bank or firm owns.</td></tr>
+<tr><td>Liabilities</td><td>Everything it owes to others.</td></tr>
+<tr><td>Capital</td><td>The owner's share. Capital = Assets minus Liabilities.</td></tr>
+<tr><td>Leverage ratio</td><td>Assets divided by capital. It shows how many rupees of assets each rupee of the owner's money supports.</td></tr>
+<tr><td>Insolvent</td><td>Owes more than it owns. Liabilities are bigger than assets.</td></tr>
+<tr class="grp"><td colspan="2">Portfolios</td></tr>
+<tr><td>Portfolio</td><td>A mix of assets held together.</td></tr>
+<tr><td>Weight (\(w\))</td><td>The share of your money in one asset. All the weights add up to 1 (100%).</td></tr>
+<tr><td>Covariance (\(\sigma_{12}\))</td><td>How two returns move together. Positive means they tend to go up and down together.</td></tr>
+<tr><td>Correlation (\(\rho\))</td><td>Covariance on a scale from \(-1\) to \(+1\). \(\sigma_{12} = \rho\,\sigma_1\sigma_2\).</td></tr>
+<tr><td>Uncorrelated</td><td>Correlation is 0. The returns move on their own.</td></tr>
+<tr><td>Diversification</td><td>Spreading money over many assets to lower risk.</td></tr>
+<tr><td>Minimum variance portfolio (GMV)</td><td>The mix of assets with the lowest possible risk.</td></tr>
+<tr><td>Feasible set</td><td>All the (risk, return) points you can reach by mixing the assets.</td></tr>
+<tr><td>Minimum-variance set</td><td>The left edge of the feasible set. For each return, it is the lowest-risk portfolio.</td></tr>
+<tr><td>Efficient frontier</td><td>The upper half of the minimum-variance set, from the GMV point upward. These portfolios give the most return for their risk.</td></tr>
+<tr><td>Capital Allocation Line (CAL)</td><td>The straight line of all mixes of the safe asset and one risky asset, drawn with \(\sigma\) on the x-axis and return on the y-axis.</td></tr>
+<tr><td>Sharpe ratio</td><td>Extra return over the safe rate, per unit of risk. It equals the slope of the CAL.</td></tr>
+<tr><td>Market portfolio (\(m\))</td><td>A portfolio of all assets in the market.</td></tr>
+<tr><td>Market risk premium</td><td>\(r_m - r_f\). The extra return the market gives over the safe rate.</td></tr>
+<tr><td>Beta (\(\beta\))</td><td>How strongly an asset moves with the market. \(\beta = 1\) moves like the market. \(\beta = 2\) moves twice as much.</td></tr>
+<tr><td>CAPM</td><td>Capital Asset Pricing Model. Gives the expected return of an asset from its beta.</td></tr>
+<tr><td>Short selling</td><td>Borrow a share, sell it now, buy it back later to return it. You gain if the price falls.</td></tr>
+</table>
+</div>
+
+<!-- ================= FAMILY 1 ================= -->
+<section class="fam fam1">
+<h2 id="f1"><span class="num">1</span>Expected value &amp; risk</h2>
+<div class="big">
+  <p><b>The idea.</b> A risky payoff can turn out in different ways. The <b>expected value</b> is its average. The <b>standard deviation</b> tells how far the results usually are from that average. That spread is the risk.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ E[X] = p_1 x_1 + p_2 x_2 + p_3 x_3 + \dots \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(x_1, x_2, \dots\)</td><td>The possible results (payoffs or returns)</td></tr>
+    <tr><td>\(p_1, p_2, \dots\)</td><td>The chance of each result, as decimals that add up to 1</td></tr>
+    <tr><td>\(E[X]\)</td><td>Expected value, the average result</td></tr>
+  </table></div>
+  <p><b>Three types of question use it:</b></p>
+  <ul class="recipe">
+    <li><b>Fair price of a bet:</b> fair price \(= E[X]\). A <b>loss</b> goes in with a minus sign.</li>
+    <li><b>Value today of a risky payoff:</b> first find \(E[X]\), then discount it: \( PV = E[X] \div (1+r)^t \).</li>
+    <li><b>Risk (standard deviation):</b> \( \sigma^2 = \sum p\,(x - E[X])^2 \), then \( \sigma = \sqrt{\sigma^2} \).</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> A return is 10% or 30%, each with chance 0.5. <br>Average \(= 0.5 \times 10 + 0.5 \times 30 = 20\%\). <br>Variance \(= 0.5 \times (10-20)^2 + 0.5 \times (30-20)^2 = 100\), so \(\sigma = \sqrt{100} = 10\%\).</div>
+  <div class="trap"><b>Trap:</b> The average is not the risk. Always subtract the average, square, multiply by the chance, add, and then take the square root.</div>
+</div>
+
+<h3 id="f1a"><span class="num">1A</span>Fair price of a bet</h3>
+<div class="formula">\[ \text{Fair price} = p_1 x_1 + p_2 x_2 + p_3 x_3 \]</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q6</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A risk-neutral investor is offered a bet: 20% chance to win 500, 30% chance to win 200, and 50% chance to lose 100. What is the fair price of this bet?</p>
+  <ol class="opts"><li>90</li><li>100</li><li class="ok">110</li><li>120</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>A loss of 100 is written as \(-100\).</li>
+      <li>\( 0.2 \times 500 + 0.3 \times 200 + 0.5 \times (-100) = 100 + 60 - 50 = 110 \)</li>
+    </ol>
+    <p>Answer: <b>C, 110</b>.</p>
+    <p class="why">If you add the loss as +100 you get 210. If you forget it you get 160. Neither is the fair price.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q272</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the fair price of a bet that pays 20 with 20% probability, 50 with 50% probability, and 90 with 30% probability?</p>
+  <ol class="opts"><li>36</li><li class="ok">56</li><li>66</li><li>46</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 0.2 \times 20 + 0.5 \times 50 + 0.3 \times 90 = 4 + 25 + 27 = 56 \)</li></ol>
+    <p>Answer: <b>B, 56</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q262</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the fair price of a bet that pays 100 with a 20% probability, pays 80 with a 40% probability and pays 60 with a 40% probability?</p>
+  <ol class="opts"><li>84</li><li>48</li><li>52</li><li class="ok">76</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 0.2 \times 100 + 0.4 \times 80 + 0.4 \times 60 = 20 + 32 + 24 = 76 \)</li></ol>
+    <p>Answer: <b>D, 76</b>.</p>
+  </div>
+</div>
+
+<h3 id="f1b"><span class="num">1B</span>Value today of a risky payoff</h3>
+<div class="formula">\[ PV = \frac{E[X]}{(1+r)^t} \]</div>
+<p class="qs">First take the average payoff. Then discount it for the number of years, using the cost of capital as \(r\).</p>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q17</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A project pays 200 units with probability 0.25, 400 units with probability 0.40 and 600 units with probability 0.35, in the next year. If the expected annual discount rate is 10%, what is the project's present value? (Rounded off to nearest integer)</p>
+  <ol class="opts"><li class="ok">382 units</li><li>400 units</li><li>420 units</li><li>462 units</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Average payoff \(= 0.25 \times 200 + 0.40 \times 400 + 0.35 \times 600 = 50 + 160 + 210 = 420\)</li>
+      <li>It comes in 1 year, so divide once: \( 420 \div 1.1 = 381.8 \approx 382 \)</li>
+    </ol>
+    <p>Answer: <b>A, 382 units</b>.</p>
+    <p class="why">420 is the average payoff before discounting. 462 is \(420 \times 1.1\), which grows it instead of discounting.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q268</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A grocery store can be worth 100 thousand in two years with a 35% probability or 200 thousand in two years with a 65% probability, depending on local consumer demand. The appropriate cost of capital is 12% per year. What is the present value of the outlet? (up to two decimal points)</p>
+  <ol class="opts"><li>147.32 thousand</li><li class="ok">131.54 thousand</li><li>119.98 thousand</li><li>110.50 thousand</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Average value \(= 0.35 \times 100 + 0.65 \times 200 = 35 + 130 = 165\) thousand</li>
+      <li>It comes in <b>2 years</b>, so divide by \(1.12^2 = 1.2544\).</li>
+      <li>\( 165 \div 1.2544 = 131.54 \) thousand</li>
+    </ol>
+    <p>Answer: <b>B, 131.54 thousand</b>.</p>
+    <p class="why">147.32 is \(165 \div 1.12\). It discounts for only 1 year, but the money comes in 2 years.</p>
+  </div>
+</div>
+
+<h3 id="f1c"><span class="num">1C</span>Standard deviation of a return</h3>
+<div class="formula">\[ \sigma = \sqrt{\,p_1(x_1 - E)^2 + p_2(x_2 - E)^2 + p_3(x_3 - E)^2\,} \]</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q18</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An asset has a return of 20% in a "Boom" condition (probability 0.3), 8% in a “Normal” condition (probability 0.4) and 2% in a "Bust" condition (probability 0.3). What is the standard deviation of the asset return?</p>
+  <ol class="opts"><li>9.80%</li><li class="ok">7.12%</li><li>5.74%</li><li>3.21%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span> (work in % to keep the numbers easy)
+    <ol>
+      <li>Average \(= 0.3 \times 20 + 0.4 \times 8 + 0.3 \times 2 = 6 + 3.2 + 0.6 = 9.8\%\)</li>
+      <li>Gaps from the average: \(20 - 9.8 = 10.2\), \(8 - 9.8 = -1.8\), \(2 - 9.8 = -7.8\)</li>
+      <li>Variance \(= 0.3 \times 10.2^2 + 0.4 \times 1.8^2 + 0.3 \times 7.8^2 = 31.21 + 1.30 + 18.25 = 50.76\)</li>
+      <li>\( \sigma = \sqrt{50.76} = 7.12\% \)</li>
+    </ol>
+    <p>Answer: <b>B, 7.12%</b>.</p>
+    <p class="why">9.80% is the average return, not the standard deviation.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 2 ================= -->
+<section class="fam fam2">
+<h2 id="f2"><span class="num">2</span>Expected utility &amp; attitude to risk</h2>
+<div class="big">
+  <p><b>The idea.</b> People do not judge a risky situation by its average money. They judge it by the average <b>happiness</b> (utility) it gives. So we change each money amount into utility first, and then take the average.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ EU = \pi_1\,u(c_1) + \pi_2\,u(c_2) \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(c_1, c_2\)</td><td>Money (consumption) in state 1 and in state 2, for example “not injured” and “injured”</td></tr>
+    <tr><td>\(\pi_1, \pi_2\)</td><td>Chance of each state</td></tr>
+    <tr><td>\(u(\,)\)</td><td>Utility function, the rule that turns money into a happiness score, like \(\sqrt{x}\) or \(\ln x\)</td></tr>
+    <tr><td>\(EU\)</td><td>Expected utility, the average happiness score</td></tr>
+  </table></div>
+  <p><b>Three types of question use it:</b></p>
+  <ul class="recipe">
+    <li><b>Expected utility:</b> put each amount into \(u\), multiply by its chance, add.</li>
+    <li><b>Largest price for insurance:</b> with insurance the person gets a <b>sure</b> income. Set \(u(\text{sure income}) = EU\) and solve for the price \(p\).</li>
+    <li><b>Risk attitude:</b> look at the shape of \(u\). Straight line means risk neutral.</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> \(u = \sqrt{x}\). You get 100 or 0, each with chance 0.5. <br>\(EU = 0.5 \times \sqrt{100} + 0.5 \times \sqrt{0} = 5\). The sure amount with the same utility is \(5^2 = 25\). That is much less than the average money of 50, so this person is risk averse.</div>
+  <div class="trap"><b>Trap:</b> Do not put the average money into \(u\). Find \(u\) of each amount first, then take the average.</div>
+</div>
+
+<h3 id="f2a"><span class="num">2A</span>Risk attitude from the shape of the utility function</h3>
+<div class="tbl card"><table class="sym">
+  <tr><th>Shape of \(u\)</th><th>Attitude</th></tr>
+  <tr><td>Straight line, like \(u = x\) or \(u = 2x + 5\)</td><td>Risk neutral. Cares only about the average.</td></tr>
+  <tr><td>Bends down (concave), like \(\sqrt{x}\), \(\ln x\)</td><td>Risk averse. Will pay to avoid risk, so buys insurance.</td></tr>
+  <tr><td>Bends up (convex), like \(x^2\)</td><td>Risk lover. Likes gambles.</td></tr>
+</table></div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q259</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>If the utility function of an individual is a linear function over wealth, what can we say about the individual’s risk attitude?</p>
+  <ol class="opts"><li class="ok">The individual is risk neutral</li><li>The individual is risk averse</li><li>The individual is risk lover</li><li>None of the other options</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Linear means a straight line. Every extra rupee adds the same happiness, so the person cares only about the average. Answer: <b>A, risk neutral</b>.</p>
+  </div>
+</div>
+
+<h3 id="f2b"><span class="num">2B</span>Expected utility</h3>
+<div class="formula">\[ EU = \pi_1\,u(c_1) + \pi_2\,u(c_2) \]</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q262</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>According to the Expected Utility Hypothesis, if there are two possible states, 1 and 2, with probabilities \(\pi_1\) and \(\pi_2\), and respective state-contingent consumptions are \(c_1\) and \(c_2\), then the utility function is given by:</p>
+  <ol class="opts">
+    <li>\( U(c_1, c_2) = \pi_1 c_1 + \pi_2 c_2 \)</li>
+    <li>\( U(c_1, c_2) = \pi_1 u(c_2) + \pi_2 u(c_1) \)</li>
+    <li>\( U(c_1, c_2) = u(\pi_1 c_1 + \pi_2 c_2) \)</li>
+    <li class="ok">\( U(c_1, c_2) = \pi_1 u(c_1) + \pi_2 u(c_2) \)</li>
+  </ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Each state's chance multiplies the utility of <b>that same state's</b> consumption. Answer: <b>D</b>.</p>
+    <p class="why">A is expected money, not utility. B mixes up the states. C is the utility of the average money, which is the trap from the box above.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q5</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An individual with \( u(c) = ln(c) \) has a wealth of 1,000 units. There is a 10% chance of losing 500 due to an accident. What is the expected utility of this individual?</p>
+  <ol class="opts"><li class="ok">6.84</li><li>6.91</li><li>6.21</li><li>5.60</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>No accident (chance 0.9): wealth 1000. Accident (chance 0.1): wealth \(1000 - 500 = 500\).</li>
+      <li>\( \ln 1000 = 6.9078 \) and \( \ln 500 = 6.2146 \) (use the ln key, natural log)</li>
+      <li>\( EU = 0.9 \times 6.9078 + 0.1 \times 6.2146 = 6.2170 + 0.6215 = 6.84 \)</li>
+    </ol>
+    <p>Answer: <b>A, 6.84</b>.</p>
+    <p class="why">6.91 is \(\ln 1000\) alone and 6.21 is \(\ln 500\) alone. Each one ignores the other state.</p>
+  </div>
+</div>
+
+<h3 id="f2c"><span class="num">2C</span>The most you would pay for insurance</h3>
+<div class="card">
+  <p>Full insurance makes your income the <b>same in every state</b>. You will pay for it as long as the sure income makes you at least as happy as the risky situation.</p>
+  <div class="formula">\[ u(\text{good income} - p) = EU \quad\Rightarrow\quad p_{max} = \text{good income} - u^{-1}(EU) \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><td>\(p\)</td><td>Price (premium) of the insurance</td></tr>
+    <tr><td>\(u^{-1}(EU)\)</td><td>Undo the utility. For \(u = \sqrt{x}\), square it. For \(u = \sqrt{2x}\), square it and halve it. For \(u = \ln x\), use \(e^{EU}\). This sure amount is the <b>certainty equivalent</b>.</td></tr>
+  </table></div>
+</div>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T1 · data for Q273 and Q274</span>
+  <p>Nikita works as a stuntwoman who has a utility function of the form \( U(x) = \sqrt{2x} \). If she is not injured, she expects to get 800 units per day for doing stunts in the movies. If she gets injured, she will have to take a job that pays her 200 units per day. There is a 25% chance that Nikita will be injured.</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q273</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is Nikita’s expected utility?</p>
+  <ol class="opts"><li>100</li><li>37.2</li><li>24.0</li><li class="ok">35.0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Not injured (chance 0.75): \( \sqrt{2 \times 800} = \sqrt{1600} = 40 \)</li>
+      <li>Injured (chance 0.25): \( \sqrt{2 \times 200} = \sqrt{400} = 20 \)</li>
+      <li>\( EU = 0.75 \times 40 + 0.25 \times 20 = 30 + 5 = 35 \)</li>
+    </ol>
+    <p>Answer: <b>D, 35.0</b>.</p>
+    <p class="why">Do not put the average income (650) into \(u\). That gives \(\sqrt{1300} = 36.06\), which is not the expected utility. Find the utility of each income first, then average.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q274</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>If Nikita pays p for an insurance policy that would pay her 600 units if she suffered a severe injury, then she would be sure to have an income of 800-p regardless of whether she is injured. What would be the largest price that Nikita would be willing to pay for such insurance?</p>
+  <ol class="opts"><li>16.5 units</li><li class="ok">187.5 units</li><li>120.5 units</li><li>244.5 units</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Set the sure utility equal to the expected utility: \( \sqrt{2(800 - p)} = 35 \)</li>
+      <li>Square both sides: \( 2(800 - p) = 1225 \), so \( 800 - p = 612.5 \)</li>
+      <li>\( p = 800 - 612.5 = 187.5 \)</li>
+    </ol>
+    <p>Answer: <b>B, 187.5 units</b>.</p>
+    <p class="why">The expected loss is only \(0.25 \times 600 = 150\). She will pay more than that (187.5) because she is risk averse.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · data for Q280 and Q281</span>
+  <p>Anjali, an entrepreneur, has a utility function of the form \( U(x) = \sqrt{x} \). If her new product is successful, she expects to earn 1,600 units. If it fails, she will earn 400 units. There is a 40% chance that her product will fail.</p>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q280</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is Anjali’s expected utility from the venture?</p>
+  <ol class="opts"><li>40</li><li>36</li><li class="ok">32</li><li>24</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Success (chance 0.6): \( \sqrt{1600} = 40 \). Failure (chance 0.4): \( \sqrt{400} = 20 \).</li>
+      <li>\( EU = 0.6 \times 40 + 0.4 \times 20 = 24 + 8 = 32 \)</li>
+    </ol>
+    <p>Answer: <b>C, 32</b>.</p>
+    <p class="why">40% is the chance of <b>failure</b>, so success gets 0.6. Swapping them gives 28, which is not an option.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q281</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Anjali can buy an insurance policy that pays her 1,200 units if the product fails. If she pays a price \(p\) for this policy, she would be sure to have an income of \( 1{,}600 - p \) regardless of success or failure. What would be the largest price (\(p\)) that Anjali would be willing to pay for such an insurance?</p>
+  <ol class="opts"><li>256 units</li><li>360 units</li><li>484 units</li><li class="ok">576 units</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( \sqrt{1600 - p} = 32 \)</li>
+      <li>Square: \( 1600 - p = 1024 \)</li>
+      <li>\( p = 1600 - 1024 = 576 \)</li>
+    </ol>
+    <p>Answer: <b>D, 576 units</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q21</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A venture capitalist has a utility function of the form \( U(x) = \sqrt{x} \). She invests in a new firm with a 50% chance of failing. If the new firm succeeds, she expects to earn 256 million units. In the case of failure, she only gets 16 million units back. The venture capitalist has an option to purchase an insurance policy that pays her 240 million units if her investment fails. If she pays a price p for this policy, she would be sure to get \( (256 - p) \) million units regardless of success or failure. What would be the largest price (\(p\)) that the venture capitalist would be willing to pay for such an insurance?</p>
+  <ol class="opts"><li>120 million units</li><li class="ok">156 million units</li><li>180 million units</li><li>240 million units</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( EU = 0.5 \times \sqrt{256} + 0.5 \times \sqrt{16} = 0.5 \times 16 + 0.5 \times 4 = 10 \)</li>
+      <li>\( \sqrt{256 - p} = 10 \), so \( 256 - p = 100 \)</li>
+      <li>\( p = 156 \)</li>
+    </ol>
+    <p>Answer: <b>B, 156 million units</b>.</p>
+    <p class="why">120 is the expected loss \(0.5 \times 240\). A risk-averse person pays more than that.</p>
+  </div>
+</div>
+
+<h3 id="f2d"><span class="num">2D</span>Best consumption point</h3>
+<div class="card">
+  <p>The person picks the point on the <b>budget line</b> that reaches the highest <b>indifference curve</b>. At that point the budget line just touches (is tangent to) the indifference curve. So the slope of the budget line equals the marginal rate of substitution (MRS), and all income is spent.</p>
+  <div class="tbl"><table class="sym">
+    <tr><td>Indifference curve</td><td>All the combinations that make the person equally happy</td></tr>
+    <tr><td>MRS</td><td>Marginal rate of substitution. How much of one good the person will give up for one more unit of the other. It is the slope of the indifference curve.</td></tr>
+  </table></div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q256</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>At the optimal consumption point</p>
+  <ol class="opts"><li>The slope of the budget line is more than the marginal rate of substitution.</li><li>The consumer does not consume his whole income.</li><li class="ok">The budget line is tangent to the indifference curve.</li><li>The marginal utility of the goods is the same.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>At the best point the budget line just touches the indifference curve. Answer: <b>C</b>.</p>
+    <p class="why">A is wrong because the two slopes are <b>equal</b> there. B is wrong because the whole income is used.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 3 ================= -->
+<section class="fam fam3">
+<h2 id="f3"><span class="num">3</span>Debt, default &amp; leverage</h2>
+<div class="big">
+  <p><b>The idea.</b> A lender knows the borrower may not pay. To still earn the normal return <b>on average</b>, the lender asks for a higher <b>promised</b> rate. The extra part is the default premium.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main idea (risk-neutral lender)</span>
+  <div class="formula">\[ \text{Expected money back} = \text{Loan} \times (1 + r) \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(r\)</td><td>The return the lender needs on average: the risk-free rate \(r_f\), or the given cost of capital</td></tr>
+    <tr><td>\(R\)</td><td>The promised rate written in the loan contract</td></tr>
+    <tr><td>\(p\)</td><td>Chance the borrower pays back in full</td></tr>
+    <tr><td>\(L\)</td><td>Loan amount</td></tr>
+    <tr><td>\(X\)</td><td>Promised repayment, \(X = L(1+R)\)</td></tr>
+  </table></div>
+  <ul class="recipe">
+    <li><b>Borrower pays all or nothing:</b> \( p\,(1+R) = 1 + r_f \), so \( 1 + R = \dfrac{1+r_f}{p} \). Default premium \(= R - r_f\).</li>
+    <li><b>Loan for a project:</b> in the bad state the lender takes whatever the project is worth. Solve \( p_{good}\,X + p_{bad}\,V_{bad} = L(1+r) \) for \(X\). Then \(R = X \div L - 1\).</li>
+    <li><b>Equity owner:</b> gets what is left after the lender is paid, never below 0. Shortcut: expected equity payoff \(= E[\text{project payoff}] - L(1+r)\).</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> Safe rate 10%. The borrower repays with chance 0.9. <br>\( 1 + R = 1.10 \div 0.9 = 1.2222 \), so \(R = 22.22\%\). Default premium \(= 22.22 - 10 = 12.22\%\).</div>
+  <div class="trap"><b>Trap:</b> The question may ask for the <b>default premium</b> (extra only) or the <b>promised rate</b> (full rate). Read which one.</div>
+</div>
+
+<h3 id="f3a"><span class="num">3A</span>Debt vs equity basics</h3>
+<div class="tbl card"><table class="sym">
+  <tr><th>Debt (lender)</th><th>Equity (owner)</th></tr>
+  <tr><td>Paid first</td><td>Paid only from what is left</td></tr>
+  <tr><td>Fixed promised amount, no share of extra profit</td><td>Gets all the extra profit</td></tr>
+  <tr><td>Less risk</td><td>More risk</td></tr>
+  <tr><td>No ownership rights</td><td>Owns the business</td></tr>
+</table></div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q255</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>Which of the following statements is incorrect?</p>
+  <ol class="opts"><li>Debt creditors are paid off first, and then, the equity owners are paid off.</li><li>Debt creditor bears less risk in comparison to equity owner.</li><li class="ok">Debt creditors share the profit earned by the concerned project.</li><li>Debt financing does not provide ownership rights.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>A lender gets only the fixed promised amount. Extra profit goes to the equity owner. So C is the <b>incorrect</b> statement. Answer: <b>C</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q260</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>A borrower is called insolvent if</p>
+  <ol class="opts"><li>His capital exceeds his assets.</li><li class="ok">His liabilities exceed his assets.</li><li>His assets exceed his liabilities.</li><li>His liabilities exceed his capital.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>Insolvent means he owes more than he owns, so even selling everything cannot pay all debts. Answer: <b>B</b>.</p>
+  </div>
+</div>
+
+<h3 id="f3b"><span class="num">3B</span>Default premium (all or nothing)</h3>
+<div class="formula">\[ 1 + R = \frac{1 + r_f}{p} \qquad \text{Default premium} = R - r_f \]</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q263</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Suppose a 1-year government bond is offering an 8% rate of return. Sumit has Rs 20,000, which he can invest in government bonds or lend to his friend Ramesh. He believes that Ramesh will pay back the promised amount with a 75% probability and will pay back nothing with a 25% probability. Assume that Sumit is risk neutral. What is the default premium that Sumit should ask from Ramesh?</p>
+  <ol class="opts"><li>37%</li><li class="ok">36%</li><li>17%</li><li>10%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( 1 + R = 1.08 \div 0.75 = 1.44 \), so the promised rate \(R = 44\%\).</li>
+      <li>Default premium \(= 44\% - 8\% = 36\%\)</li>
+    </ol>
+    <p>Answer: <b>B, 36%</b>. The Rs 20,000 does not change the rate.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q265</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A 1-year government bond offers a 5% rate of return. A lender, who is risk neutral, lends ₹50,000 to a friend. The lender believes the friend will pay back the promised amount with an 80% probability and will pay back nothing with a 20% probability. What is the default premium (in addition to the time premium) that the lender should ask from the friend?</p>
+  <ol class="opts"><li>31.25%</li><li class="ok">26.25%</li><li>6.25%</li><li>5.00%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( 1 + R = 1.05 \div 0.8 = 1.3125 \), so \(R = 31.25\%\).</li>
+      <li>Default premium \(= 31.25\% - 5\% = 26.25\%\)</li>
+    </ol>
+    <p>Answer: <b>B, 26.25%</b>.</p>
+    <p class="why">31.25% is the full promised rate. The question asks only for the part on top of the 5% time premium.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q7</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A risk-neutral lender requires an expected return of 10%. A borrower has a 20% probability of total default (0 recovery). What is the promised interest rate that the lender should charge?</p>
+  <ol class="opts"><li>10%</li><li>20%</li><li>27.5%</li><li class="ok">37.5%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Chance of paying back \(= 1 - 0.2 = 0.8\)</li>
+      <li>\( 1 + R = 1.10 \div 0.8 = 1.375 \), so \(R = 37.5\%\).</li>
+    </ol>
+    <p>Answer: <b>D, 37.5%</b>. This time the question asks for the <b>promised rate</b>, not the premium (the premium would be 27.5%).</p>
+  </div>
+</div>
+
+<h3 id="f3c"><span class="num">3C</span>Promised rate on a project loan &amp; the equity owner's payoff</h3>
+<div class="card">
+  <ol class="recipe">
+    <li>Lender's target: \( L \times (1 + r) \), where \(r\) is the cost of capital.</li>
+    <li>In the bad state the project is worth less than the promise, so the lender takes all of it: \(V_{bad}\).</li>
+    <li>Solve for the promised repayment: \( X = \dfrac{L(1+r) - p_{bad}\,V_{bad}}{p_{good}} \). Promised rate \(= X \div L - 1\).</li>
+    <li>Equity gets \(V_{good} - X\) in the good state and 0 in the bad state. Expected equity payoff \(= p_{good}\,(V_{good} - X)\).</li>
+  </ol>
+  <div class="note"><b>Quick check:</b> expected equity payoff \(=\) expected project payoff \(- L(1+r)\). Both ways give the same answer.</div>
+</div>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T1 · data for Q271 and Q272</span>
+  <p>You purchase a farm located near a river for 500 thousand units. You believe that there is a 4% chance of flooding in the river in the next year. If there is a flood, the produce in the farm gets destroyed, and the total payoff is 240 thousand units in the next year; otherwise, the farm generates a payoff of 600 thousand units in the next year. The appropriate cost of capital is 20% per year. Suppose you finance your purchase with a loan of 400 thousand units and the remaining amount as equity.</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q271</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the appropriate promised rate of return that the creditor of the loan would demand?</p>
+  <ol class="opts"><li>10.69%</li><li class="ok">22.50%</li><li>25.50%</li><li>31.43%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Lender's target \(= 400 \times 1.20 = 480\)</li>
+      <li>Flood (chance 0.04): the farm is worth 240, so the lender gets 240.</li>
+      <li>\( 0.96\,X + 0.04 \times 240 = 480 \Rightarrow 0.96\,X = 470.4 \Rightarrow X = 490 \)</li>
+      <li>Promised rate \(= 490 \div 400 - 1 = 22.5\%\)</li>
+    </ol>
+    <p>Answer: <b>B, 22.50%</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q272</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the expected payoff for the equity owner in the next year?</p>
+  <ol class="opts"><li class="ok">105.6 thousand</li><li>250 thousand</li><li>100.75 thousand</li><li>40 thousand</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>No flood: equity gets \(600 - 490 = 110\). Flood: equity gets 0.</li>
+      <li>\( 0.96 \times 110 = 105.6 \) thousand</li>
+    </ol>
+    <p>Answer: <b>A, 105.6 thousand</b>. Check: expected farm payoff \(= 0.04 \times 240 + 0.96 \times 600 = 585.6\), and \(585.6 - 480 = 105.6\).</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · data for Q278 and Q279</span>
+  <p>A new vineyard is purchased for 700 thousand units. There is a 10% chance of a severe pest infestation in the next year. If there is an infestation, the total payoff of the vineyard will be 300 thousand units in the next year. Otherwise, the vineyard generates a payoff of 900 thousand units in the next year. The appropriate cost of capital is 15% per year. The purchase is financed with a loan of 500 thousand units and the remaining amount as equity.</p>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q278</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the appropriate promised rate of return that the creditor of the loan would demand?</p>
+  <ol class="opts"><li>33.33%</li><li class="ok">21.11%</li><li>30.88%</li><li>25.00%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Lender's target \(= 500 \times 1.15 = 575\)</li>
+      <li>Infestation (chance 0.1): the lender gets 300.</li>
+      <li>\( 0.9\,X + 0.1 \times 300 = 575 \Rightarrow 0.9\,X = 545 \Rightarrow X = 605.56 \)</li>
+      <li>Promised rate \(= 605.56 \div 500 - 1 = 21.11\%\)</li>
+    </ol>
+    <p>Answer: <b>B, 21.11%</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q279</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the expected payoff for the equity owner in the next year?</p>
+  <ol class="opts"><li>133.33 thousand</li><li>166.67 thousand</li><li>188.89 thousand</li><li class="ok">265.00 thousand</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>No infestation: equity gets \(900 - 605.56 = 294.44\). Infestation: 0.</li>
+      <li>\( 0.9 \times 294.44 = 265.00 \) thousand</li>
+    </ol>
+    <p>Answer: <b>D, 265.00 thousand</b>. Quick check: \(0.1 \times 300 + 0.9 \times 900 - 575 = 840 - 575 = 265\).</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T1 · data for Q22 and Q23</span>
+  <p>A pharmaceutical company start a new project to discover a drug. The project costs 500 thousand units, which is financed with a 400 thousand-unit loan and the remaining amount in equity. There is a 70% chance of a successful discovery, and in this case, the project generates a payoff of 900 thousand units in the next year. In the event of failure (30% chance), only 100 thousand units are recovered. The appropriate cost of capital is 10% per year.</p>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q22</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the appropriate promised rate of return that the creditor of the loan would demand?</p>
+  <ol class="opts"><li>28.33%</li><li>35.27%</li><li class="ok">46.43%</li><li>58.57%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Lender's target \(= 400 \times 1.10 = 440\)</li>
+      <li>Failure (chance 0.3): the lender gets 100.</li>
+      <li>\( 0.7\,X + 0.3 \times 100 = 440 \Rightarrow 0.7\,X = 410 \Rightarrow X = 585.71 \)</li>
+      <li>Promised rate \(= 585.71 \div 400 - 1 = 46.43\%\)</li>
+    </ol>
+    <p>Answer: <b>C, 46.43%</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q23</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the expected payoff for the equity owner in the next year?</p>
+  <ol class="opts"><li>110.33 thousand</li><li>147.67 thousand</li><li>180.19 thousand</li><li class="ok">220.00 thousand</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Success: equity gets \(900 - 585.71 = 314.29\). Failure: 0.</li>
+      <li>\( 0.7 \times 314.29 = 220.00 \) thousand</li>
+    </ol>
+    <p>Answer: <b>D, 220.00 thousand</b>. Quick check: \(0.7 \times 900 + 0.3 \times 100 - 440 = 660 - 440 = 220\).</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q273</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A farm is worth 40 thousand under flood (20% probability) or 150 thousand in no flood situation (80% probability) next year. The farm was purchased for 100 thousand, financed by a loan of 80 thousand and equity of 20 thousand. The loan requires a promised repayment of 110 thousand. What is the expected payoff for the equity owner next year (in thousands)?</p>
+  <ol class="opts"><li>0</li><li>20</li><li class="ok">32</li><li>40</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Here the promised repayment is given: 110.</li>
+      <li>Flood: farm worth 40, which is less than 110. The lender takes it all, equity gets 0.</li>
+      <li>No flood: equity gets \(150 - 110 = 40\).</li>
+      <li>\( 0.8 \times 40 + 0.2 \times 0 = 32 \)</li>
+    </ol>
+    <p>Answer: <b>C, 32</b>.</p>
+    <p class="why">40 is the no-flood payoff before multiplying by its chance. Equity never goes below 0.</p>
+  </div>
+</div>
+
+<h3 id="f3d"><span class="num">3D</span>Leverage ratio</h3>
+<div class="formula">\[ \text{Leverage ratio} = \frac{\text{Assets}}{\text{Capital}} \qquad \text{Assets} = \text{Liabilities} + \text{Capital} \]</div>
+<p class="qs">Mini example: assets 100, capital 20. Leverage \(= 100 \div 20 = 5\), and liabilities \(= 100 - 20 = 80\).</p>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q264</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Axis Bank has assets of 1500 units, liabilities of 750 units and capital of 750 units. What is the leverage ratio for Axis Bank?</p>
+  <ol class="opts"><li>4</li><li>3</li><li class="ok">2</li><li>0.5</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 1500 \div 750 = 2 \)</li></ol>
+    <p>Answer: <b>C, 2</b>.</p>
+    <p class="why">0.5 is capital ÷ assets, which is upside down.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q263</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Global Bank has total assets of 2,500 units, liabilities of 1,500 units, and capital of 1,000 units. What is the leverage ratio for Global Bank?</p>
+  <ol class="opts"><li>0.4</li><li>0.6</li><li>1.67</li><li class="ok">2.5</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 2500 \div 1000 = 2.5 \)</li></ol>
+    <p>Answer: <b>D, 2.5</b>.</p>
+    <p class="why">1.67 is assets ÷ liabilities. 0.4 is capital ÷ assets. Use <b>capital</b> at the bottom.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q19</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>MNO Bank has total assets of Rs 500 billion and a leverage ratio of 5. What is the value of the total liabilities of MNO Bank?</p>
+  <ol class="opts"><li>Rs 100 billion</li><li>Rs 300 billion</li><li class="ok">Rs 400 billion</li><li>Rs 500 billion</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Capital \(= \text{Assets} \div \text{Leverage} = 500 \div 5 = 100\)</li>
+      <li>Liabilities \(= 500 - 100 = 400\)</li>
+    </ol>
+    <p>Answer: <b>C, Rs 400 billion</b>.</p>
+    <p class="why">Rs 100 billion is the capital. The question asks for liabilities.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 4 ================= -->
+<section class="fam fam4">
+<h2 id="f4"><span class="num">4</span>Mean-variance utility</h2>
+<div class="big">
+  <p><b>The idea.</b> An investor likes a high average return (\(\mu\)) and dislikes risk (\(\sigma^2\)). This formula gives each asset one score. The asset with the <b>bigger score</b> is preferred.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ U = \mu - \tfrac{1}{2} A \sigma^2 \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(U\)</td><td>The score (utility) of an asset</td></tr>
+    <tr><td>\(\mu\) or \(E(r)\)</td><td>Expected (average) rate of return, as a decimal</td></tr>
+    <tr><td>\(\sigma^2\)</td><td>Variance of the return. If \(\sigma\) is given, square it first.</td></tr>
+    <tr><td>\(A\)</td><td>Coefficient of risk aversion. Bigger \(A\) means the person hates risk more.</td></tr>
+  </table></div>
+  <ul class="recipe">
+    <li><b>Which asset?</b> Work out \(U\) for each one. Pick the bigger \(U\). It may be negative, that is fine.</li>
+    <li><b>Indifferent?</b> That means both have the <b>same</b> \(U\). Set them equal and solve for \(A\).</li>
+    <li><b>Risk-free asset:</b> it has \(\sigma = 0\), so its \(U\) is just its return.</li>
+    <li>If the paper gives another form, like \(U = 2\mu - 10\sigma^2\), use that form as it is.</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> \(A = 4\), \(\mu = 0.10\), \(\sigma = 0.20\). <br>\( U = 0.10 - 0.5 \times 4 \times 0.04 = 0.10 - 0.08 = 0.02 \). A safe asset paying 5% has \(U = 0.05\), so this person prefers the safe asset.</div>
+  <div class="trap"><b>Trap:</b> Use decimals, not percent. 12% means \(\sigma = 0.12\) and \(\sigma^2 = 0.0144\).</div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q261</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Sarah has mean-variance preferences represented by the utility function \( U = 2\mu - 10\sigma^2 \), where \(\mu\) is the expected rate of return and \(\sigma\) is the standard deviation of the rate of return. He is considering two assets A and B: asset A has a 12% rate of return with 0.40 probability and a 18% rate of return with 0.60 probability, whereas asset B has a 28% rate of return with 0.50 probability and an 8% rate of return with 0.50 probability. Suppose Sarah has to choose between investing in asset A only or asset B only. Which asset would Sarah prefer?</p>
+  <ol class="opts"><li class="ok">Asset A</li><li>Asset B</li><li>Sarah is indifferent between the two assets</li><li>Information is not sufficient.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Asset A: \(\mu = 0.4 \times 0.12 + 0.6 \times 0.18 = 0.156\). <br>\(\sigma^2 = 0.4(0.12 - 0.156)^2 + 0.6(0.18 - 0.156)^2 = 0.000864\).</li>
+      <li>\( U_A = 2 \times 0.156 - 10 \times 0.000864 = 0.312 - 0.0086 = 0.3034 \)</li>
+      <li>Asset B: \(\mu = 0.5 \times 0.28 + 0.5 \times 0.08 = 0.18\). <br>\(\sigma^2 = 0.5(0.10)^2 + 0.5(0.10)^2 = 0.01\).</li>
+      <li>\( U_B = 2 \times 0.18 - 10 \times 0.01 = 0.36 - 0.10 = 0.26 \)</li>
+    </ol>
+    <p>Answer: <b>A, Asset A</b>, because \(0.3034 &gt; 0.26\).</p>
+    <p class="why">B has the higher average, but its risk is much bigger. The risk cost (0.10) is more than the extra return gives.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q275</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An investor with mean-variance preferences \( U = \mu - 20\sigma^2 \) is comparing Asset A (\(\mu = 0.175\), \(\sigma^2 = 0.02\)) and Asset B (\(\mu = 0.15\), \(\sigma^2 = 0.01\)). Which asset would investor prefer?</p>
+  <ol class="opts"><li>Asset A</li><li class="ok">Asset B</li><li>Indifferent</li><li>Depends on initial wealth</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( U_A = 0.175 - 20 \times 0.02 = 0.175 - 0.40 = -0.225 \)</li>
+      <li>\( U_B = 0.15 - 20 \times 0.01 = 0.15 - 0.20 = -0.05 \)</li>
+      <li>\(-0.05\) is bigger than \(-0.225\).</li>
+    </ol>
+    <p>Answer: <b>B, Asset B</b>.</p>
+    <p class="why">Both scores are negative. The one closer to zero is still the bigger one.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q267</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A person's utility function is \( U(r) = E(r) - \frac{1}{2}A\sigma^2 \). If the person is indifferent between a risk-free asset (X) yielding 5% and a risky asset (Y) with \( E(r) = 14 \)% and \( \sigma = 12 \)%, what is the coefficient of risk aversion (A)?</p>
+  <ol class="opts"><li>10.0</li><li class="ok">12.5</li><li>15.0</li><li>18.0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Risk-free X: \(U = 0.05\).</li>
+      <li>Risky Y: \( U = 0.14 - 0.5 \times A \times 0.12^2 = 0.14 - 0.0072A \)</li>
+      <li>Indifferent, so equal: \( 0.14 - 0.0072A = 0.05 \Rightarrow 0.0072A = 0.09 \Rightarrow A = 12.5 \)</li>
+    </ol>
+    <p>Answer: <b>B, 12.5</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q20</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An investor with mean-variance preferences \( U = \mu - \frac{1}{2}A\sigma^2 \) is indifferent between Asset A (\(\mu = 0.175\), \(\sigma^2 = 0.02\)) and Asset B (\(\mu = 0.15\), \(\sigma^2 = 0.01\)). What is the investor’s coefficient of risk aversion (\(A\))? (Note: \(\mu\) represents the expected rate of return and \(\sigma^2\) represents the variance of the rate of return.)</p>
+  <ol class="opts"><li>12.5</li><li>10</li><li>7.5</li><li class="ok">5</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( U_A = 0.175 - 0.5A(0.02) = 0.175 - 0.01A \)</li>
+      <li>\( U_B = 0.15 - 0.5A(0.01) = 0.15 - 0.005A \)</li>
+      <li>Set equal: \( 0.175 - 0.01A = 0.15 - 0.005A \Rightarrow 0.025 = 0.005A \Rightarrow A = 5 \)</li>
+    </ol>
+    <p>Answer: <b>D, 5</b>.</p>
+    <p class="why">Here \(\sigma^2\) is already the variance. Do not square it again.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 5 ================= -->
+<section class="fam fam5">
+<h2 id="f5"><span class="num">5</span>Two-asset portfolio</h2>
+<div class="big">
+  <p><b>The idea.</b> Put part of your money (\(w\)) in Asset 1 and the rest (\(1-w\)) in Asset 2. The return of the mix is a simple weighted average. The <b>risk</b> of the mix is usually <b>less</b> than the weighted average of the two risks, because the assets do not always move together. This is diversification.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formulas</span>
+  <div class="formula">\[ r_p = w_1 r_1 + w_2 r_2 \qquad w_2 = 1 - w_1 \]</div>
+  <div class="formula">\[ \sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2\,w_1 w_2\,\sigma_{12} \qquad \sigma_{12} = \rho\,\sigma_1\sigma_2 \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(w_1, w_2\)</td><td>Share of money in Asset 1 and Asset 2. They add up to 1.</td></tr>
+    <tr><td>\(r_1, r_2\) (also \(\bar r\), \(E(r)\))</td><td>Expected return of each asset</td></tr>
+    <tr><td>\(\sigma_1, \sigma_2\)</td><td>Standard deviation (risk) of each asset</td></tr>
+    <tr><td>\(\sigma_{12}\)</td><td>Covariance of the two assets</td></tr>
+    <tr><td>\(\rho\)</td><td>Correlation, between \(-1\) and \(+1\)</td></tr>
+    <tr><td>\(r_p, \sigma_p\)</td><td>Return and risk of the whole portfolio</td></tr>
+  </table></div>
+  <p><b>The same two formulas answer every question in this family:</b></p>
+  <ul class="recipe">
+    <li><b>Return of the mix:</b> weighted average. Covariance is not needed here.</li>
+    <li><b>Risk of the mix:</b> the \(\sigma_p^2\) formula, then take the square root for SD.</li>
+    <li><b>Weights for a target return:</b> solve \( \text{target} = w r_1 + (1-w) r_2 \) for \(w\).</li>
+    <li><b>Lowest-risk mix (GMV):</b> \( w_1 = \dfrac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}} \).</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> Half in each. \(r_1 = 10\%\), \(r_2 = 20\%\), both \(\sigma = 0.20\), \(\rho = 0\). <br>Return \(= 15\%\). Variance \(= 0.25 \times 0.04 + 0.25 \times 0.04 + 0 = 0.02\), so \(\sigma_p = 0.1414\). That is 14.1%, less than 20%. Mixing cut the risk.</div>
+  <div class="trap"><b>Trap:</b> If correlation \(\rho\) is given instead of covariance, first find \(\sigma_{12} = \rho\,\sigma_1\sigma_2\). Never just average the two SDs.</div>
+</div>
+
+<h3 id="f5a"><span class="num">5A</span>Portfolio return &amp; risk</h3>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q2</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A two-asset portfolio consists of 30% in Asset 1 (\(r_1 = 0.10\), and \(\sigma_1 = 0.2\)) and 70% in Asset 2 (\(r_2 = 0.25\), and \(\sigma_2 = 0.4\)). If the covariance between Asset 1 and Asset 2 is 0.1, then what is the expected return of the portfolio? (Note: \(r_i\) represents the expected rate of return and \(\sigma_i\) represents the standard deviation of the rate of return, respectively, for an asset \(i\).)</p>
+  <ol class="opts"><li>0.195</li><li class="ok">0.205</li><li>0.220</li><li>0.235</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( r_p = 0.3 \times 0.10 + 0.7 \times 0.25 = 0.03 + 0.175 = 0.205 \)</li></ol>
+    <p>Answer: <b>B, 0.205</b>.</p>
+    <p class="why">The SDs and covariance are extra data. They matter only for risk, not for return.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q270</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A two-asset portfolio consists of Asset X (\(\sigma = 20\)%) and Asset Y (\(\sigma = 10\)%). The correlation between the two assets is 0.5. If 60% is invested in X and 40% in Y, what is the portfolio variance (\(\sigma_p^2\))?</p>
+  <ol class="opts"><li class="ok">0.0208</li><li>0.0300</li><li>0.0484</li><li>0.1442</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Covariance: \( \sigma_{XY} = 0.5 \times 0.20 \times 0.10 = 0.01 \)</li>
+      <li>\( \sigma_p^2 = 0.6^2(0.04) + 0.4^2(0.01) + 2(0.6)(0.4)(0.01) \)</li>
+      <li>\( = 0.0144 + 0.0016 + 0.0048 = 0.0208 \)</li>
+    </ol>
+    <p>Answer: <b>A, 0.0208</b>.</p>
+    <p class="why">0.1442 is \(\sqrt{0.0208}\), the standard deviation. The question asks for variance.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q8</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Asset A has \( E(r) = 10 \)% and \( \sigma = 15 \)%. Asset B has \( E(r) = 20 \)% and \( \sigma = 25 \)%. If the correlation between the assets \( \rho_{AB} = 0 \), what is the standard deviation of a portfolio with equal weights? (Note: \(r\) represents the rate of return and \(\sigma\) represents the standard deviation of the rate of return.)</p>
+  <ol class="opts"><li class="ok">14.58%</li><li>17.56%</li><li>20.00%</li><li>22.14%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Equal weights: \(w = 0.5\) each. \(\rho = 0\), so the covariance part is 0.</li>
+      <li>\( \sigma_p^2 = 0.25 \times 0.15^2 + 0.25 \times 0.25^2 = 0.005625 + 0.015625 = 0.02125 \)</li>
+      <li>\( \sigma_p = \sqrt{0.02125} = 0.1458 = 14.58\% \)</li>
+    </ol>
+    <p>Answer: <b>A, 14.58%</b>.</p>
+    <p class="why">20% is the plain average of 15% and 25%. That ignores diversification.</p>
+  </div>
+</div>
+
+<h3 id="f5b"><span class="num">5B</span>Weights for a target return</h3>
+<div class="formula">\[ w_1 = \frac{\text{target} - r_2}{r_1 - r_2} \qquad w_2 = 1 - w_1 \]</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q269</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A two-asset portfolio has \( \bar{r}_1 = 10 \)%, \( \bar{r}_2 = 30 \)%. To achieve a target expected return of 15%, what weight must be invested in Asset 1?</p>
+  <ol class="opts"><li>25%</li><li>40%</li><li class="ok">75%</li><li>50%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( 15 = 10w + 30(1-w) = 30 - 20w \)</li>
+      <li>\( 20w = 15 \Rightarrow w = 0.75 \)</li>
+    </ol>
+    <p>Answer: <b>C, 75%</b>.</p>
+    <p class="why">25% is the weight of Asset 2. The target 15% is close to Asset 1's 10%, so Asset 1 must get the bigger share.</p>
+  </div>
+</div>
+
+<h3 id="f5c"><span class="num">5C</span>Minimum variance portfolio (GMV)</h3>
+<div class="formula">\[ w_1 = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}} \qquad \text{If } \sigma_{12} = 0:\ \ w_1 = \frac{\sigma_2^2}{\sigma_1^2 + \sigma_2^2} \]</div>
+<p class="qs">Notice the top uses the <b>other</b> asset's variance. The safer asset gets the bigger weight. The GMV is found by making \(\sigma_p^2\) as small as possible while the weights add up to 1.</p>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q15</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>There are two assets: Asset X (\(r_x = 0.12\), \(\sigma_x = 0.2\)) and Asset Y (\(r_y = 0.15\), \(\sigma_y = 0.3\)). The covariance between the two assets is \(\sigma_{xy} = 0\). What is the Global Minimum Variance (GMV) weight for Asset X for the two-asset portfolio? (Note: \(r_i\) represents the expected rate of return and \(\sigma_i\) represents the standard deviation of the rate of return, respectively for an asset \(i\).)</p>
+  <ol class="opts"><li>30.77%</li><li>40.00%</li><li>60.00%</li><li class="ok">69.23%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\(\sigma_x^2 = 0.04\), \(\sigma_y^2 = 0.09\), covariance \(= 0\).</li>
+      <li>\( w_X = \dfrac{0.09}{0.04 + 0.09} = \dfrac{0.09}{0.13} = 0.6923 \)</li>
+    </ol>
+    <p>Answer: <b>D, 69.23%</b>.</p>
+    <p class="why">30.77% is the weight of Y. It comes from putting X's own variance on top.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q274</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>For a three-asset portfolio of uncorrelated assets, \(w_1\), \(w_2\), \(w_3\) are the weights and \(\sigma^2\) is the common (same for the three assets) variance. The portfolio variance is \( \sigma_p^2 = w_1^2\sigma^2 + w_2^2\sigma^2 + w_3^2\sigma^2 \). To find the Global Minimum Variance (GMV) portfolio, you would minimize \(\sigma_p^2\) subject to:</p>
+  <ol class="opts">
+    <li>\( w_1 = w_2 = w_3 \)</li>
+    <li class="ok">\( w_1 + w_2 + w_3 = 1 \)</li>
+    <li>\( w_1 = w_2 = w_3 = 1 \)</li>
+    <li>\( w_1 + w_2 + w_3 = 0 \)</li>
+  </ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>The only rule is that all your money is invested, so the weights add up to 1. Answer: <b>B</b>.</p>
+    <p class="why">A is the <b>result</b> you get here (equal weights), not the rule you start with. D would mean investing nothing.</p>
+  </div>
+</div>
+
+<h3 id="f5d"><span class="num">5D</span>Many assets, and zero risk</h3>
+<div class="card">
+  <p><b>N assets, equal weights, same \(\sigma\), uncorrelated:</b> each weight is \(1/N\), so \( \sigma_p^2 = N \times \frac{1}{N^2}\sigma^2 = \frac{\sigma^2}{N} \).</p>
+  <div class="formula">\[ \sigma_p = \frac{\sigma}{\sqrt{N}} \]</div>
+  <p><b>Two assets with \(\rho = -1\)</b> (they always move in opposite directions): you can make the risk exactly zero.</p>
+  <div class="formula">\[ w_1 = \frac{\sigma_2}{\sigma_1 + \sigma_2} \]</div>
+  <div class="trap"><b>Trap:</b> Divide by \(\sqrt{N}\), not by \(N\). With 25 assets divide by 5, not by 25.</div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q3</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An equally weighted portfolio of 100 uncorrelated assets, each with a standard deviation of return \( \sigma = 25 \)%, has a portfolio standard deviation of</p>
+  <ol class="opts"><li>250%</li><li>25%</li><li class="ok">2.5%</li><li>0.25%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( \sigma_p = 25\% \div \sqrt{100} = 25\% \div 10 = 2.5\% \)</li></ol>
+    <p>Answer: <b>C, 2.5%</b>.</p>
+    <p class="why">0.25% divides by 100 instead of \(\sqrt{100}\). 25% ignores diversification.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q271</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An equally weighted portfolio is formed from 25 uncorrelated assets. Each asset has a standard deviation of 25%. What is the standard deviation of the portfolio?</p>
+  <ol class="opts"><li>1%</li><li class="ok">5%</li><li>10%</li><li>25%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( \sigma_p = 25\% \div \sqrt{25} = 25\% \div 5 = 5\% \)</li></ol>
+    <p>Answer: <b>B, 5%</b>.</p>
+    <p class="why">1% comes from dividing by 25 instead of by 5.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q267</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>You create a portfolio of 9 identical assets that have an expected return of 22% and a standard deviation of 12%. These 9 assets are uncorrelated with each other. What is the standard deviation of your portfolio?</p>
+  <ol class="opts"><li>32%</li><li>12%</li><li>8%</li><li class="ok">4%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( \sigma_p = 12\% \div \sqrt{9} = 12\% \div 3 = 4\% \)</li></ol>
+    <p>Answer: <b>D, 4%</b>. The 22% return is extra data.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q10</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Given two assets with \( \sigma_1 = 10 \)% and \( \sigma_2 = 20 \)% and correlation \( \rho = -1 \). What is the weight of Asset 1 (\(w_1\)) that results in a zero-variance portfolio? (Note: \(\sigma_i\) represents the standard deviation of the rate of return for an Asset \(i\))</p>
+  <ol class="opts"><li>1.5</li><li class="ok">0.67</li><li>0.5</li><li>It is not possible to create a zero-variance portfolio.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>With \(\rho = -1\), risk is zero when \( w_1 \sigma_1 = w_2 \sigma_2 \).</li>
+      <li>\( w_1 = \dfrac{\sigma_2}{\sigma_1 + \sigma_2} = \dfrac{20}{10 + 20} = 0.67 \)</li>
+    </ol>
+    <p>Answer: <b>B, 0.67</b>. Check: \(0.67 \times 10 = 6.7\) and \(0.33 \times 20 = 6.7\). They cancel.</p>
+    <p class="why">D is wrong. With \(\rho = -1\) a zero-risk mix always exists.</p>
+  </div>
+</div>
+
+<h3 id="f5e"><span class="num">5E</span>Feasible set, minimum-variance set &amp; efficient frontier</h3>
+<div class="card">
+  <p>Draw risk (\(\sigma\)) on the x-axis and return on the y-axis.</p>
+  <ul class="recipe">
+    <li><b>Feasible set:</b> every portfolio you can make. It is the biggest group.</li>
+    <li><b>Minimum-variance set:</b> the <b>left edge</b> of the feasible set. It is part of the feasible set.</li>
+    <li><b>GMV portfolio:</b> the single left-most point, the lowest risk of all.</li>
+    <li><b>Efficient frontier:</b> the upper half of the left edge, from the GMV point upward. It is part of the minimum-variance set.</li>
+  </ul>
+  <div class="note"><b>Order of size:</b> efficient frontier \(\subset\) minimum-variance set \(\subset\) feasible set. (\(\subset\) means “is a part of”.)</div>
+  <p>When a risk-free asset is available, <b>every</b> investor holds the same optimal risky portfolio. People who dislike risk more just put more money in the safe asset. So the risky part does not change with risk aversion.</p>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q264</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>On a Mean-Standard Deviation diagram (Mean on the vertical axis and Standard deviation on horizontal axis) the left boundary of the feasible set represents the:</p>
+  <ol class="opts"><li>Efficient Frontier</li><li>Global Minimum Variance (GMV) portfolio</li><li>Capital Allocation Line (CAL)</li><li class="ok">Minimum-Variance Set</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>The whole left edge is the minimum-variance set. Answer: <b>D</b>.</p>
+    <p class="why">The efficient frontier is only the <b>upper</b> half of that edge. The GMV is only one point on it.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q258</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>Which of the following statements is correct?</p>
+  <ol class="opts"><li>The feasible set is a subset of the minimum variance set.</li><li>The global minimum variance portfolio is the optimal portfolio for the investor.</li><li class="ok">The efficient frontier is a subset of the minimum variance set.</li><li>Investors with varying degree of risk-aversion haver different optimal risky portfolio.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>The efficient frontier is the upper part of the minimum-variance set. Answer: <b>C</b>.</p>
+    <p class="why">A is the other way round. B is wrong because the best portfolio depends on how much risk the person accepts. D is wrong because all investors hold the same risky portfolio and only change how much they keep in the safe asset.</p>
+  </div>
+</div>
+
+<h3 id="f5f"><span class="num">5F</span>Full data sets (all steps on one data set)</h3>
+
+<div class="passage" data-p="p25a">
+  <span class="lbl">2025 T1 · data for Q275 to Q279</span>
+  <p>Suppose there are two assets with \( \bar r_1 = 0.15,\ \bar r_2 = 0.20,\ \sigma_1 = 0.25,\ \sigma_2 = 0.30,\ \sigma_{12} = 0.04 \).</p>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q275</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A portfolio is formed with 60% of wealth invested in Asset 1 and 40% of wealth invested in Asset 2. What would be the expected rate of return of the portfolio?</p>
+  <ol class="opts"><li>0.14</li><li>0.16</li><li class="ok">0.17</li><li>0.18</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 0.6 \times 0.15 + 0.4 \times 0.20 = 0.09 + 0.08 = 0.17 \)</li></ol>
+    <p>Answer: <b>C, 0.17</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q276</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the standard deviation of the rate of return of the portfolio?</p>
+  <ol class="opts"><li>0.15</li><li>0.20</li><li class="ok">0.24</li><li>0.29</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( \sigma_p^2 = 0.36(0.0625) + 0.16(0.09) + 2(0.6)(0.4)(0.04) \)</li>
+      <li>\( = 0.0225 + 0.0144 + 0.0192 = 0.0561 \)</li>
+      <li>\( \sigma_p = \sqrt{0.0561} = 0.2369 \approx 0.24 \)</li>
+    </ol>
+    <p>Answer: <b>C, 0.24</b>. Covariance is given directly here, so use 0.04 as it is.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q277</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Suppose you would like to construct a portfolio with an expected rate of return of 19%. What weights would you put on Asset 1 and Asset 2, respectively?</p>
+  <ol class="opts"><li>40%, 60%</li><li>50%, 50%</li><li>30%, 70%</li><li class="ok">20%, 80%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( w_1 = \dfrac{0.19 - 0.20}{0.15 - 0.20} = \dfrac{-0.01}{-0.05} = 0.2 \), so \(w_2 = 0.8\).</li></ol>
+    <p>Answer: <b>D, 20%, 80%</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q278</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What are the weights of Asset 1 and Asset 2 in the minimum variance portfolio?</p>
+  <ol class="opts"><li>77.78%, 22.22%</li><li>32.22%, 67.78%</li><li class="ok">68.96%, 31.04%</li><li>49.44%, 50.56%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( w_1 = \dfrac{0.09 - 0.04}{0.0625 + 0.09 - 2(0.04)} = \dfrac{0.05}{0.0725} = 0.6897 \)</li>
+      <li>\( w_2 = 1 - 0.6897 = 0.3103 \)</li>
+    </ol>
+    <p>Answer: <b>C, 68.96%, 31.04%</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q279</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the expected rate of return of the minimum variance portfolio?</p>
+  <ol class="opts"><li>13.22%</li><li class="ok">16.55%</li><li>17.46%</li><li>18.78%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 0.6897 \times 0.15 + 0.3103 \times 0.20 = 0.1034 + 0.0621 = 0.1655 \)</li></ol>
+    <p>Answer: <b>B, 16.55%</b>.</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p25b">
+  <span class="lbl">2025 T3 · data for Q282 to Q286</span>
+  <p>Suppose there are two assets, Asset 1 and Asset 2, with the following characteristics:</p>
+  <ul>
+    <li>Expected Rate of Return: \( r_1 = 0.10 \), \( r_2 = 0.25 \)</li>
+    <li>Standard Deviation: \( \sigma_1 = 0.20 \), \( \sigma_2 = 0.40 \)</li>
+    <li>Covariance: \( \sigma_{12} = 0.03 \)</li>
+  </ul>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q282</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A portfolio is formed with 30% of wealth in Asset 1 and 70% of wealth in Asset 2. What would be the expected rate of return of this portfolio?</p>
+  <ol class="opts"><li>0.195</li><li class="ok">0.205</li><li>0.220</li><li>0.235</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 0.3 \times 0.10 + 0.7 \times 0.25 = 0.03 + 0.175 = 0.205 \)</li></ol>
+    <p>Answer: <b>B, 0.205</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q283</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the standard deviation of the rate of return of the portfolio described in previous question?</p>
+  <ol class="opts"><li>0.396</li><li>0.542</li><li class="ok">0.308</li><li>0.234</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( \sigma_p^2 = 0.09(0.04) + 0.49(0.16) + 2(0.3)(0.7)(0.03) \)</li>
+      <li>\( = 0.0036 + 0.0784 + 0.0126 = 0.0946 \)</li>
+      <li>\( \sigma_p = \sqrt{0.0946} = 0.3076 \approx 0.308 \)</li>
+    </ol>
+    <p>Answer: <b>C, 0.308</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q284</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Suppose you would like to construct a portfolio with an expected rate of return of 19%. What weights would you put on Asset 1 and Asset 2, respectively?</p>
+  <ol class="opts"><li class="ok">40%, 60%</li><li>50%, 50%</li><li>60%, 40%</li><li>70%, 30%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( w_1 = \dfrac{0.19 - 0.25}{0.10 - 0.25} = \dfrac{-0.06}{-0.15} = 0.4 \), so \(w_2 = 0.6\).</li></ol>
+    <p>Answer: <b>A, 40%, 60%</b>.</p>
+    <p class="why">C (60%, 40%) is the right numbers in the wrong order.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q285</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What are the weights of Asset 1 and Asset 2 in the minimum variance portfolio?</p>
+  <ol class="opts"><li class="ok">93%, 7%</li><li>83%, 17%</li><li>73%, 27%</li><li>63%, 37%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( w_1 = \dfrac{0.16 - 0.03}{0.04 + 0.16 - 2(0.03)} = \dfrac{0.13}{0.14} = 0.9286 \)</li>
+      <li>\( w_2 = 1 - 0.9286 = 0.0714 \)</li>
+    </ol>
+    <p>Answer: <b>A, 93%, 7%</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q286</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the expected rate of return of the minimum variance portfolio?</p>
+  <ol class="opts"><li class="ok">11.07%</li><li>13.87%</li><li>15.37%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 0.9286 \times 0.10 + 0.0714 \times 0.25 = 0.0929 + 0.0179 = 0.1107 \)</li></ol>
+    <p>Answer: <b>A, 11.07%</b>. (The paper shows only three options here.)</p>
+  </div>
+</div>
+
+<div class="passage" data-p="p26">
+  <span class="lbl">2026 T1 · data for Q24 to Q26</span>
+  <p>Suppose there are two assets, Asset 1 and Asset 2, with the following characteristics:</p>
+  <ul>
+    <li>Expected Rate of Return: \( r_1 = 0.15 \), \( r_2 = 0.20 \)</li>
+    <li>Standard Deviation: \( \sigma_1 = 0.20 \), \( \sigma_2 = 0.30 \)</li>
+    <li>Correlation: \( \rho_{12} = 0.3 \)</li>
+  </ul>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q24</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What would be the standard deviation of the rate of return of the equally weighted portfolio?</p>
+  <ol class="opts"><li class="ok">0.2037</li><li>0.2243</li><li>0.2500</li><li>0.2734</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Correlation is given, so first find covariance: \( \sigma_{12} = 0.3 \times 0.20 \times 0.30 = 0.018 \)</li>
+      <li>\( \sigma_p^2 = 0.25(0.04) + 0.25(0.09) + 2(0.5)(0.5)(0.018) = 0.01 + 0.0225 + 0.009 = 0.0415 \)</li>
+      <li>\( \sigma_p = \sqrt{0.0415} = 0.2037 \)</li>
+    </ol>
+    <p>Answer: <b>A, 0.2037</b>.</p>
+    <p class="why">0.2500 is just the average of 0.20 and 0.30. That ignores diversification.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q25</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Suppose you would like to construct a portfolio with an expected rate of return of 19%. What weights would you put on Asset 1 and Asset 2, respectively?</p>
+  <ol class="opts"><li class="ok">20%, 80%</li><li>40%, 60%</li><li>60%, 40%</li><li>80%, 20%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( w_1 = \dfrac{0.19 - 0.20}{0.15 - 0.20} = 0.2 \), so \(w_2 = 0.8\).</li></ol>
+    <p>Answer: <b>A, 20%, 80%</b>.</p>
+    <p class="why">D (80%, 20%) is the right numbers in the wrong order.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q26</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What are the weights of Asset 1 and Asset 2 in the minimum variance portfolio?</p>
+  <ol class="opts"><li>83.2%, 16.8%</li><li class="ok">76.6%, 23.4%</li><li>62.4%, 37.6%</li><li>48.3%, 51.7%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Covariance \(= 0.018\) (from Q24).</li>
+      <li>\( w_1 = \dfrac{0.09 - 0.018}{0.04 + 0.09 - 2(0.018)} = \dfrac{0.072}{0.094} = 0.766 \)</li>
+      <li>\( w_2 = 1 - 0.766 = 0.234 \)</li>
+    </ol>
+    <p>Answer: <b>B, 76.6%, 23.4%</b>.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 6 ================= -->
+<section class="fam fam6">
+<h2 id="f6"><span class="num">6</span>Safe asset + risky asset: the Capital Allocation Line</h2>
+<div class="big">
+  <p><b>The idea.</b> Mix a safe asset (no risk) with one risky asset. Every mix lies on a <b>straight line</b> called the CAL. The slope of that line tells how much extra return you get for each unit of risk. That slope is the <b>Sharpe ratio</b>.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ r_p = r_f + \underbrace{\frac{r_R - r_f}{\sigma_R}}_{\text{slope (Sharpe ratio)}} \times \sigma_p \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(r_f\)</td><td>Risk-free rate (return of the safe asset)</td></tr>
+    <tr><td>\(r_R\), \(\sigma_R\)</td><td>Expected return and SD of the risky asset (or the optimal risky portfolio, \(E(r_p)\) and \(\sigma_p\) in some papers)</td></tr>
+    <tr><td>\(w\)</td><td>Share of money in the risky asset. The rest, \(1-w\), is in the safe asset.</td></tr>
+    <tr><td>\(r_p\), \(\sigma_p\)</td><td>Return and SD of your whole mix</td></tr>
+  </table></div>
+  <ul class="recipe">
+    <li><b>Return of a mix:</b> \( r_p = r_f + w\,(r_R - r_f) \)</li>
+    <li><b>Risk of a mix:</b> \( \sigma_p = w\,\sigma_R \). The safe asset adds no risk.</li>
+    <li><b>Weight for a target return:</b> \( w = \dfrac{\text{target} - r_f}{r_R - r_f} \)</li>
+    <li><b>Best weight for a person with risk aversion \(A\):</b> \( w^* = \dfrac{r_R - r_f}{A\,\sigma_R^2} \)</li>
+  </ul>
+  <div class="note"><b>Mini example:</b> \(r_f = 5\%\), risky return 15%, risky \(\sigma = 20\%\). Slope \(= (15 - 5) \div 20 = 0.5\). <br>Put half in the risky asset: return \(= 5 + 0.5 \times 10 = 10\%\), risk \(= 0.5 \times 20 = 10\%\).</div>
+  <div class="trap"><b>Trap:</b> Always subtract \(r_f\) first. Return ÷ SD alone is not the slope.</div>
+</div>
+
+<h3 id="f6a"><span class="num">6A</span>Slope of the CAL &amp; Sharpe ratio</h3>
+<div class="formula">\[ \text{Slope} = \text{Sharpe ratio} = \frac{r_R - r_f}{\sigma_R} \]</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q265</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>There are two assets: a risk-free asset that offers a 6% rate of return and a risky asset that has an expected rate of return of 24% and a standard deviation of 9%. What is the slope of the budget line of a portfolio consisting of these two assets (Note: standard deviation of portfolio return is on horizontal axis and expected return of portfolio is on vertical axis)?</p>
+  <ol class="opts"><li>2.5</li><li>-2.5</li><li class="ok">2</li><li>-2</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( (24 - 6) \div 9 = 18 \div 9 = 2 \)</li></ol>
+    <p>Answer: <b>C, 2</b>.</p>
+    <p class="why">The slope is positive. More risk gives more return on this line.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q266</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>There are two assets: a risk-free asset with a 4% rate of return and a risky asset with an expected rate of return of 19% and a standard deviation of 10%. What is the slope of the Capital Allocation Line (CAL) of a portfolio consisting of these two assets?</p>
+  <ol class="opts"><li>1.25</li><li class="ok">1.5</li><li>1.75</li><li>2.0</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( (19 - 4) \div 10 = 1.5 \)</li></ol>
+    <p>Answer: <b>B, 1.5</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q9</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>What is the Sharpe Ratio for a portfolio with an expected return of 15%, a risk-free rate of 3%, and a standard deviation of 20%?</p>
+  <ol class="opts"><li>0.75</li><li class="ok">0.60</li><li>0.40</li><li>0.20</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( (15 - 3) \div 20 = 12 \div 20 = 0.60 \)</li></ol>
+    <p>Answer: <b>B, 0.60</b>.</p>
+    <p class="why">0.75 is \(15 \div 20\). It forgets to subtract the risk-free rate.</p>
+  </div>
+</div>
+
+<h3 id="f6b"><span class="num">6B</span>Points on the CAL</h3>
+<div class="formula">\[ r_p = r_f + w\,(r_R - r_f) \qquad \sigma_p = w\,\sigma_R \]</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q4</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>If the slope of the Capital Allocation Line (CAL) is 0.5 and the risk-free rate is 4%, what is the expected return of a portfolio on the CAL with a standard deviation of 12%?</p>
+  <ol class="opts"><li>2%</li><li>4%</li><li>8%</li><li class="ok">10%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( r_p = 4\% + 0.5 \times 12\% = 4\% + 6\% = 10\% \)</li></ol>
+    <p>Answer: <b>D, 10%</b>.</p>
+    <p class="why">The line starts at \(r_f\) = 4%, not at 0. So add 4% to the 6%.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q11</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>The risk-free rate is 4%. The optimal risky portfolio has an expected rate of return \( E(r_p) = 12 \)% and the standard deviation of the portfolio rate of return \( \sigma_p = 15 \)%. If an investor wants an expected return of 10%, what weight should she put in the risky portfolio?</p>
+  <ol class="opts"><li>25%</li><li>50%</li><li class="ok">75%</li><li>100%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>\( 10 = 4 + w\,(12 - 4) \Rightarrow 6 = 8w \)</li>
+      <li>\( w = 0.75 \)</li>
+    </ol>
+    <p>Answer: <b>C, 75%</b>. The SD (15%) is not needed here.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q14</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>The risk-free rate is 4%. The optimal risky portfolio has an expected rate of return \( E(r_p) = 12 \)% and the standard deviation of the portfolio rate of return \( \sigma_p = 15 \)%. If an investor invests 60% of his wealth in the optimal risky portfolio and the remaining wealth in a risk-free asset, what will be the standard deviation of the investor’s portfolio?</p>
+  <ol class="opts"><li>15%</li><li>12%</li><li class="ok">9%</li><li>6%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( \sigma = 0.6 \times 15\% = 9\% \). The safe asset has zero risk.</li></ol>
+    <p>Answer: <b>C, 9%</b>.</p>
+    <p class="why">15% is the risk of the risky portfolio alone. You only hold 60% of it.</p>
+  </div>
+</div>
+
+<h3 id="f6c"><span class="num">6C</span>Best weight in the risky asset</h3>
+<div class="formula">\[ w^* = \frac{r_R - r_f}{A\,\sigma_R^2} \]</div>
+<p class="qs">This comes from making \(U = r_p - \tfrac{1}{2}A\sigma_p^2\) as big as possible on the CAL. More risk aversion (bigger \(A\)) means a smaller \(w^*\).</p>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q16</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>If an investor's risk aversion coefficient \( A = 4 \), the risk-free rate is 0.05, and the risky asset has an expected rate of return \( E(r) = 0.13 \) and the variance of rate of return \( \sigma^2 = 0.04 \). Assuming mean-variance preferences (\( U = E(r) - \frac{1}{2}A\sigma^2 \)), what is the optimal weight (\(w^*\)) in the risky asset?</p>
+  <ol class="opts"><li>25%</li><li class="ok">50%</li><li>75%</li><li>100%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( w^* = \dfrac{0.13 - 0.05}{4 \times 0.04} = \dfrac{0.08}{0.16} = 0.5 \)</li></ol>
+    <p>Answer: <b>B, 50%</b>.</p>
+    <p class="why">0.04 is already the variance. Do not square it again.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 7 ================= -->
+<section class="fam fam7">
+<h2 id="f7"><span class="num">7</span>Beta &amp; CAPM</h2>
+<div class="big">
+  <p><b>The idea.</b> Beta measures how much an asset moves when the whole market moves. The market pays extra return only for this market risk. So CAPM sets the expected return from beta.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula (CAPM)</span>
+  <div class="formula">\[ r_i = r_f + \beta_i\,(r_m - r_f) \qquad \beta_i = \frac{\text{Cov}(i, m)}{\sigma_m^2} = \rho_{im}\,\frac{\sigma_i}{\sigma_m} \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(r_i\)</td><td>Expected return of asset \(i\)</td></tr>
+    <tr><td>\(r_f\)</td><td>Risk-free rate</td></tr>
+    <tr><td>\(r_m\)</td><td>Expected return of the market</td></tr>
+    <tr><td>\(r_m - r_f\)</td><td>Market risk premium. If the paper gives this directly, do not subtract \(r_f\) again.</td></tr>
+    <tr><td>\(\beta_i\)</td><td>Beta of the asset</td></tr>
+    <tr><td>\(\rho_{im}\), \(\sigma_i\), \(\sigma_m\)</td><td>Correlation with the market, SD of the asset, SD of the market</td></tr>
+  </table></div>
+  <div class="note"><b>Mini example:</b> \(r_f = 5\%\), \(r_m = 12\%\), \(\beta = 2\). <br>\( r_i = 5 + 2 \times (12 - 5) = 5 + 14 = 19\% \).</div>
+  <div class="trap"><b>Trap:</b> Do not forget to add \(r_f\) at the start. \(\beta \times\) premium alone is only the extra part.</div>
+</div>
+
+<h3 id="f7a"><span class="num">7A</span>Beta</h3>
+<div class="formula">\[ \beta = \rho \times \frac{\sigma_i}{\sigma_m} \]</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q266</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Asset A has a correlation of 0.4 with the market and a standard deviation of 16%. If the market return has a standard deviation of 4%, what is the beta of asset A?</p>
+  <ol class="opts"><li class="ok">1.6</li><li>-0.6</li><li>0.75</li><li>2.5</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( \beta = 0.4 \times 16 \div 4 = 0.4 \times 4 = 1.6 \)</li></ol>
+    <p>Answer: <b>A, 1.6</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q268</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An asset (A) has a standard deviation of 20%. The market portfolio (M) has a standard deviation of 5%. The correlation between the asset and the market is 0.2. What is the beta (\(\beta\)) of asset A?</p>
+  <ol class="opts"><li>0.2</li><li class="ok">0.8</li><li>1.0</li><li>3.2</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( \beta = 0.2 \times 20 \div 5 = 0.2 \times 4 = 0.8 \)</li></ol>
+    <p>Answer: <b>B, 0.8</b>.</p>
+    <p class="why">0.2 is the correlation, not the beta.</p>
+  </div>
+</div>
+
+<h3 id="f7b"><span class="num">7B</span>Expected return by CAPM</h3>
+<div class="formula">\[ r_i = r_f + \beta_i\,(r_m - r_f) \]</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q269</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Suppose that the risk-free rate of return is 8% and the expected market return is 18%. If the beta of an asset is 1.5, then what is the expected return of the asset according to the capital asset pricing model? \( (r_i = r_f + \beta_i(r_m - r_f)) \)</p>
+  <ol class="opts"><li>7%</li><li>19%</li><li>15%</li><li class="ok">23%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 8 + 1.5 \times (18 - 8) = 8 + 15 = 23\% \)</li></ol>
+    <p>Answer: <b>D, 23%</b>.</p>
+    <p class="why">15% forgets to add the 8% risk-free rate.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q276</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>The risk-free rate of return is 6% and the expected market return is 15%. If the beta (\(\beta\)) of an asset is 1.2, then what is the expected return of the asset according to the Capital Asset Pricing Model (CAPM)?</p>
+  <ol class="opts"><li class="ok">16.8%</li><li>12.0%</li><li>10.8%</li><li>14.4%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 6 + 1.2 \times (15 - 6) = 6 + 10.8 = 16.8\% \)</li></ol>
+    <p>Answer: <b>A, 16.8%</b>.</p>
+    <p class="why">10.8% forgets to add the risk-free rate.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q13</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>A portfolio has a beta of 1.5. The risk-free rate is 5% and the market risk premium is 8%. According to CAPM, what is the expected return?</p>
+  <ol class="opts"><li>5%</li><li>10%</li><li>12%</li><li class="ok">17%</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol>
+      <li>Market risk premium is already \(r_m - r_f = 8\%\).</li>
+      <li>\( 5 + 1.5 \times 8 = 5 + 12 = 17\% \)</li>
+    </ol>
+    <p>Answer: <b>D, 17%</b>.</p>
+    <p class="why">12% forgets the risk-free rate. Doing \(1.5 \times (8 - 5)\) is also wrong, because 8% is already the premium.</p>
+  </div>
+</div>
+
+</section>
+<!-- ================= FAMILY 8 ================= -->
+<section class="fam fam8">
+<h2 id="f8"><span class="num">8</span>Short selling</h2>
+<div class="big">
+  <p><b>The idea.</b> You borrow shares you do not own and sell them today. Later you buy them back and return them. If the price <b>falls</b>, you buy back cheaper and keep the difference.</p>
+</div>
+<div class="card">
+  <span class="lbl">Main formula</span>
+  <div class="formula">\[ \text{Profit} = N \times (\text{price when sold} - \text{price when bought back}) \]</div>
+  <div class="tbl"><table class="sym">
+    <tr><th>Letter</th><th>Meaning in simple words</th></tr>
+    <tr><td>\(N\)</td><td>Number of shares sold short</td></tr>
+  </table></div>
+  <div class="note"><b>Mini example:</b> Short 10 shares at Rs 100, buy back at Rs 80. Profit \(= 10 \times 20 = \text{Rs } 200\). <br>If the price rises to Rs 150 instead, loss \(= 10 \times 50 = \text{Rs } 500\).</div>
+  <div class="trap"><b>Risk:</b> A price can rise without any limit. So the loss from a short sale has <b>no limit</b>. The most you can gain is the full sale price (if the price falls to 0).</div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q257</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks · theory</span></div>
+  <p>What is the potential risk of short selling?</p>
+  <ol class="opts"><li>Limited loss potential</li><li>Unlimited profit potential</li><li class="ok">Unlimited loss potential</li><li>No financial risk</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <p>The price can keep rising, so the loss can keep growing. Answer: <b>C</b>.</p>
+    <p class="why">B is wrong. Profit is limited, because a price cannot fall below 0.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25a">
+  <div class="qhead"><span class="qn">Q270</span><span class="paper p25a">2025 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>Suppose Rakesh decides to short sell 50 shares of Wipro Inc. The current share price for Wipro Inc is Rs 200. At the end of 1 year, share price for Wipro Inc drops to Rs 190. How much profit does Rakesh makes by exercising shorting on Wipro Inc shares?</p>
+  <ol class="opts"><li>Rs 190</li><li>Rs 200</li><li class="ok">Rs 500</li><li>Rs 1000</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 50 \times (200 - 190) = 50 \times 10 = \text{Rs } 500 \)</li></ol>
+    <p>Answer: <b>C, Rs 500</b>.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p25b">
+  <div class="qhead"><span class="qn">Q277</span><span class="paper p25b">2025 T3</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>An investor decides to short sell 100 shares of Tech Inc. The current share price is Rs. 300. At the end of 1 year, the share price drops to Rs. 275. How much profit does the investor make from exercising the short sale on these shares (Assuming there are no additional costs for this trade)</p>
+  <ol class="opts"><li class="ok">Rs. 2500</li><li>Rs. 2750</li><li>Rs. 3000</li><li>The investor incurs a loss.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 100 \times (300 - 275) = 100 \times 25 = \text{Rs } 2500 \)</li></ol>
+    <p>Answer: <b>A, Rs. 2500</b>.</p>
+    <p class="why">D is wrong. The price fell, and a short seller gains when the price falls.</p>
+  </div>
+</div>
+
+<div class="q" data-p="p26">
+  <div class="qhead"><span class="qn">Q12</span><span class="paper p26">2026 T1</span><span class="tag">MCQ · 4 marks</span></div>
+  <p>You short-sell 80 shares of a stock at Rs 60 per share. One year later, you buy them back at Rs 55 per share. Ignoring interest and transaction costs, what is your total profit?</p>
+  <ol class="opts"><li>Rs 480</li><li class="ok">Rs 400</li><li>Rs 320</li><li>You do not make any profit.</li></ol>
+  <button class="reveal" type="button">Show answer</button>
+  <div class="sol"><span class="lbl">Solution</span>
+    <ol><li>\( 80 \times (60 - 55) = 80 \times 5 = \text{Rs } 400 \)</li></ol>
+    <p>Answer: <b>B, Rs 400</b>.</p>
+  </div>
+</div>
+
+</section>
+</div><!-- /wrap -->
+
+<script>
+(function(){
+  var body=document.body, pbtn=document.getElementById('practiceBtn'), score=document.getElementById('score');
+  var tried=0, right=0;
+  function showScore(){ score.hidden=!body.classList.contains('practice'); score.innerHTML='<b>'+right+'</b> / '+tried+' right'; }
+  function resetQ(q){
+    q.classList.remove('shown'); delete q.dataset.tried;
+    q.querySelectorAll('.picked-bad').forEach(function(li){li.classList.remove('picked-bad');});
+    var b=q.querySelector('.reveal'); if(b) b.textContent='Show answer';
+  }
+  pbtn.addEventListener('click',function(){
+    var on=body.classList.toggle('practice');
+    pbtn.classList.toggle('on',on); pbtn.setAttribute('aria-pressed',on?'true':'false');
+    tried=0; right=0; document.querySelectorAll('.q').forEach(resetQ); showScore();
+  });
+  document.querySelectorAll('.reveal').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.closest('.q'); var s=q.classList.toggle('shown');
+      if(s && !q.dataset.tried){ q.dataset.tried='1'; tried++; showScore(); }
+      b.textContent=s?'Hide answer':'Show answer';
+    });
+  });
+  document.querySelectorAll('ol.opts li').forEach(function(li){
+    li.addEventListener('click',function(){
+      if(!body.classList.contains('practice')) return;
+      var q=li.closest('.q'); if(q.classList.contains('shown')) return;
+      var ok=li.classList.contains('ok');
+      if(!q.dataset.tried){ q.dataset.tried='1'; tried++; if(ok) right++; showScore(); }
+      if(ok){ q.classList.add('shown'); var b=q.querySelector('.reveal'); if(b) b.textContent='Hide answer'; }
+      else li.classList.add('picked-bad');
+    });
+  });
+  document.querySelectorAll('.pf').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var p=btn.getAttribute('data-p');
+      document.querySelectorAll('.pf').forEach(function(x){x.classList.toggle('on',x===btn);});
+      document.querySelectorAll('.q,.passage').forEach(function(q){ q.classList.toggle('hide', p!=='all' && q.getAttribute('data-p')!==p); });
+    });
+  });
+  var root=document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    root.setAttribute('data-theme',cur==='dark'?'light':'dark');
+  });
+  var links={}; document.querySelectorAll('nav.side a').forEach(function(a){links[a.dataset.t]=a;});
+  if('IntersectionObserver' in window){
+    var cur=null;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){
+        if(cur) cur.classList.remove('active'); cur=links[e.target.id]; if(cur) cur.classList.add('active');
+      }});
+    },{rootMargin:'0px 0px -75% 0px'});
+    document.querySelectorAll('h2[id],h3[id]').forEach(function(h){ if(links[h.id]) io.observe(h); });
+  }
+  window.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[
+        {left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+    }
+  });
+})();
+</script>
+</body>
+</html>
